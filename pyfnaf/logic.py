@@ -8,6 +8,352 @@ from .animatronics import Animatronics
 from .state import GameState
 
 
+def reset_advanced_ai_run(state: GameState) -> None:
+    """Reset per-run telemetry (keeps learned offsets)."""
+
+    state.ai.reset_run(
+        initial_power_remaining=state.office.power_remaining,
+        camera_location=state.flags.camera_location,
+    )
+
+
+def _ema(prev: float, value: float, *, alpha: float) -> float:
+    return (1.0 - alpha) * prev + alpha * value
+
+
+def _clamp_int(value: float, lo: int, hi: int) -> int:
+    if value < lo:
+        return lo
+    if value > hi:
+        return hi
+    return int(value)
+
+
+def update_advanced_ai(state: GameState, anims: Animatronics, *, assets_play) -> None:
+    """Lightweight online learning from player actions.
+
+    Signals used (examples):
+    - tiempo con el monitor arriba
+    - tiempo por cámara seleccionada
+    - puertas cerradas / luces
+    - ritmo de gasto de energía
+
+    Output: updates `state.ai.learned_offset_*` continuously.
+    """
+
+    if not state.flags.start_game:
+        return
+    if not state.flags.advanced_ai:
+        return
+    if state.flags.monitor_transition:
+        return
+    if state.flags.death or state.flags.power_out or state.flags.power_out_flicker or state.flags.game_win:
+        return
+
+    # Confusion SFX: misleading animatronic cues.
+    # Must not spam: strong cooldown + scale probability with learned performance.
+    if state.ai.confuse_sfx_cooldown > 0:
+        state.ai.confuse_sfx_cooldown -= 1
+    else:
+        perf = max(0.0, float(state.ai.last_difficulty_signal))  # only when player is doing well
+        base = 0.00025 if state.office.monitor_up else 0.00010
+        prob = base * (0.25 + 0.75 * perf)
+        if random.random() < prob:
+            assets_play(random.choice(["tatan.wav", "laught.wav", "nose.wav"]))
+            state.ai.confuse_sfx_cooldown = random.randint(900, 1600)
+
+    # Movement nudges: Advanced AI can occasionally trigger *one* extra animatronic tick,
+    # driven by what it learned from the player's style. This is gated heavily to respect
+    # gameplay restrictions and to avoid SFX spam.
+    if state.ai.move_nudge_cooldown > 0:
+        state.ai.move_nudge_cooldown -= 1
+
+    ai = state.ai
+    ai.ticks_in_run += 1
+
+    # Telemetry update (online EMAs)
+    alpha = 0.01  # ~1s half-life-ish at 10ms ticks
+    ai.ema_monitor_up = _ema(ai.ema_monitor_up, 1.0 if state.office.monitor_up else 0.0, alpha=alpha)
+    ai.ema_left_door_closed = _ema(ai.ema_left_door_closed, 0.0 if state.office.door1open else 1.0, alpha=alpha)
+    ai.ema_right_door_closed = _ema(ai.ema_right_door_closed, 0.0 if state.office.door2open else 1.0, alpha=alpha)
+    ai.ema_left_light_on = _ema(ai.ema_left_light_on, 1.0 if state.office.light1on else 0.0, alpha=alpha)
+    ai.ema_right_light_on = _ema(ai.ema_right_light_on, 1.0 if state.office.light2on else 0.0, alpha=alpha)
+
+    # Camera time distribution
+    cam_switched = 0.0
+    if state.office.monitor_up:
+        loc = state.flags.camera_location
+        ai.camera_ticks[loc] = ai.camera_ticks.get(loc, 0) + 1
+        ai.total_camera_ticks += 1
+        if loc != ai.last_camera_location:
+            ai.last_camera_location = loc
+            cam_switched = 1.0
+
+    ai.ema_camera_switch_rate = _ema(ai.ema_camera_switch_rate, cam_switched, alpha=alpha)
+
+    # Power drain per tick
+    drain = max(0.0, float(ai.last_power_remaining) - float(state.office.power_remaining))
+    ai.last_power_remaining = float(state.office.power_remaining)
+    ai.ema_power_drain_per_tick = _ema(ai.ema_power_drain_per_tick, drain, alpha=alpha)
+
+    # Learning step every ~5 seconds
+    ai.ticks_since_learn += 1
+    if ai.ticks_since_learn < 500:
+        return
+    ai.ticks_since_learn = 0
+
+    # "Performance" proxy: compare current power vs expected power at this time.
+    # If player is very efficient (power above expected), we gently increase difficulty.
+    # If player is struggling (power below expected), we gently decrease difficulty.
+    progress = 0.0
+    if state.timers.game_timer > 0:
+        progress = max(0.0, min(1.0, state.timers.game_timer / 360000.0))
+
+    # Expect to end around ~15% power if playing "normal".
+    expected_power = 100.0 - (85.0 * progress)
+    power_error = float(state.office.power_remaining) - expected_power
+    difficulty_signal = max(-1.0, min(1.0, power_error / 25.0))
+    ai.last_difficulty_signal = float(difficulty_signal)
+
+    lr = 0.35
+    ai.learned_offset_common += lr * difficulty_signal
+    # Foxy aggression is inverted in this port: lower ia => more advances.
+    ai.learned_offset_foxy -= lr * difficulty_signal
+
+    # Style adaptation (camera-heavy -> pressure Foxy a bit more)
+    if ai.ema_monitor_up > 0.60:
+        ai.learned_offset_foxy -= 0.15
+    if (ai.ema_left_door_closed + ai.ema_right_door_closed) * 0.5 > 0.55:
+        ai.learned_offset_common += 0.10
+
+    # Clamp learning so it never runs away.
+    ai.learned_offset_common = max(-3.0, min(3.0, ai.learned_offset_common))
+    ai.learned_offset_foxy = max(-3.0, min(3.0, ai.learned_offset_foxy))
+
+    # After learning update, optionally apply a single movement nudge.
+    if ai.move_nudge_cooldown <= 0 and ai.last_difficulty_signal > 0.35:
+        _advanced_ai_nudge_movement(state, anims)
+
+
+def _advanced_ai_nudge_movement(state: GameState, anims: Animatronics) -> None:
+    """Trigger a single extra animatronic movement tick.
+
+    Constraints:
+    - Only when Advanced AI is enabled.
+    - Never during transitions, win/death, power out, or Foxy cutscenes.
+    - Strong cooldown so it can't spam.
+    - Decision uses learned style signals (monitor/doors) + learned difficulty signal.
+    """
+
+    if not state.flags.advanced_ai:
+        return
+    if not state.flags.start_game:
+        return
+    if state.flags.monitor_transition:
+        return
+    if state.flags.death or state.flags.power_out or state.flags.power_out_flicker or state.flags.game_win:
+        return
+    if state.timers.foxy_run_frame or state.timers.foxy_time:
+        return
+
+    ai = state.ai
+    perf = float(ai.last_difficulty_signal)
+    if perf <= 0.35:
+        return
+
+    # Cooldown: 12-22 seconds (Java ticks). Scales slightly with performance.
+    lo = 1200
+    hi = 2200
+    bonus = int(200 * min(1.0, max(0.0, perf)))
+    ai.move_nudge_cooldown = random.randint(lo, hi) + bonus
+
+    # Decide who to pressure based on player's learned style.
+    cam_heavy = ai.ema_monitor_up > 0.60
+    door_heavy = ((ai.ema_left_door_closed + ai.ema_right_door_closed) * 0.5) > 0.55
+
+    def can_use(label: str) -> bool:
+        # Respect per-night rules from update_animatronics.
+        if state.flags.custom:
+            if label == "bonnie":
+                return state.menu.numbon > 0
+            if label == "chicka":
+                return state.menu.numchick > 0
+            if label == "freddy":
+                return state.menu.numfred > 0
+            if label == "foxy":
+                return state.menu.numfox > 0
+            return False
+
+        if state.flags.noche1:
+            return label in {"bonnie", "chicka"}
+        if state.flags.noche2:
+            return label in {"freddy", "foxy"}
+        if state.flags.noche3:
+            return label in {"bonnie", "chicka"}
+        if state.flags.noche4:
+            return label in {"bonnie", "chicka", "freddy", "foxy"}
+        return False
+
+    def positions_valid() -> bool:
+        # Validate bounds
+        if not (0 <= anims.bonnie.in_room <= 9):
+            return False
+        if not (0 <= anims.chicka.in_room <= 9):
+            return False
+        if not (0 <= anims.freddy.in_room <= 5):
+            return False
+        if not (0 <= anims.foxy.stage <= 3):
+            return False
+
+        # Prevent stacking in normal rooms (1..8). Allow duplicates at 0 (stage) and 9 (attack state).
+        occ: dict[int, int] = {}
+        for room in (anims.bonnie.in_room, anims.chicka.in_room, anims.freddy.in_room):
+            if 1 <= room <= 8:
+                occ[room] = occ.get(room, 0) + 1
+                if occ[room] > 1:
+                    return False
+        return True
+
+    def attempt(label: str, fn) -> bool:
+        if not can_use(label):
+            return False
+
+        prev = (
+            anims.bonnie.in_room,
+            anims.bonnie.player_death,
+            anims.chicka.in_room,
+            anims.chicka.player_death,
+            anims.freddy.in_room,
+            anims.freddy.player_death,
+            anims.foxy.stage,
+            anims.foxy.player_death,
+            float(state.office.power_remaining),
+        )
+
+        fn()
+
+        if positions_valid():
+            return True
+
+        (
+            anims.bonnie.in_room,
+            anims.bonnie.player_death,
+            anims.chicka.in_room,
+            anims.chicka.player_death,
+            anims.freddy.in_room,
+            anims.freddy.player_death,
+            anims.foxy.stage,
+            anims.foxy.player_death,
+            state.office.power_remaining,
+        ) = prev
+        return False
+
+    # Prefer Foxy pressure when the player is camera-heavy.
+    if cam_heavy and state.office.monitor_up and state.flags.camera_location != "Pirate Cove":
+        if anims.foxy.stage < 3:
+            if attempt(
+                "foxy",
+                lambda: anims.foxy.tick(office=state.office, camera_location=state.flags.camera_location),
+            ):
+                return
+
+    # Otherwise pressure the side that is open (forces the player to react).
+    # Use tick2 variants because they respect door/camera restrictions already.
+    if state.office.door1open and (not state.office.door2open):
+        if attempt(
+            "bonnie",
+            lambda: anims.bonnie.tick2(
+                office=state.office,
+                chicka_in_room=anims.chicka.in_room,
+                freddy_in_room=anims.freddy.in_room,
+            ),
+        ):
+            return
+    if state.office.door2open and (not state.office.door1open):
+        if attempt(
+            "chicka",
+            lambda: anims.chicka.tick2(
+                office=state.office,
+                bonnie_in_room=anims.bonnie.in_room,
+                freddy_in_room=anims.freddy.in_room,
+            ),
+        ):
+            return
+
+    # If both doors are open, pick one based on player habits.
+    if state.office.door1open and state.office.door2open:
+        if door_heavy:
+            if attempt(
+                "freddy",
+                lambda: anims.freddy.tick(
+                    office=state.office,
+                    chicka_in_room=anims.chicka.in_room,
+                    bonnie_in_room=anims.bonnie.in_room,
+                ),
+            ):
+                return
+        else:
+            # Slight bias towards Bonnie when player isn't door-heavy.
+            if attempt(
+                "bonnie",
+                lambda: anims.bonnie.tick2(
+                    office=state.office,
+                    chicka_in_room=anims.chicka.in_room,
+                    freddy_in_room=anims.freddy.in_room,
+                ),
+            ):
+                return
+
+        # Fallback: if the preferred target couldn't move (restrictions/collisions), try another.
+        if attempt(
+            "chicka",
+            lambda: anims.chicka.tick2(
+                office=state.office,
+                bonnie_in_room=anims.bonnie.in_room,
+                freddy_in_room=anims.freddy.in_room,
+            ),
+        ):
+            return
+        if state.office.monitor_up and state.flags.camera_location != "Pirate Cove" and anims.foxy.stage < 3:
+            if attempt(
+                "foxy",
+                lambda: anims.foxy.tick(office=state.office, camera_location=state.flags.camera_location),
+            ):
+                return
+        return
+
+    # If both doors are closed, don't nudge: it's not informative and can feel unfair.
+    return
+
+
+def _apply_advanced_ai_ias(
+    state: GameState,
+    *,
+    base_bonnie: int,
+    base_chicka: int,
+    base_freddy: int,
+    base_foxy: int,
+) -> tuple[int, int, int, int]:
+    # Apply learned offsets whenever they exist (saved progression), so the
+    # learned aggression carries across all nights. The `advanced_ai` flag
+    # still controls live learning + extra behaviors (SFX, etc.).
+    has_model = (abs(state.ai.learned_offset_common) > 1e-6) or (abs(state.ai.learned_offset_foxy) > 1e-6)
+    if (not state.flags.advanced_ai) and (not has_model):
+        return base_bonnie, base_chicka, base_freddy, base_foxy
+
+    common = state.ai.learned_offset_common
+    foxy_off = state.ai.learned_offset_foxy
+
+    bonnie = _clamp_int(round(base_bonnie + common), 0, 20)
+    chicka = _clamp_int(round(base_chicka + common), 0, 20)
+    freddy = _clamp_int(round(base_freddy + common), 0, 20)
+
+    # Avoid driving Foxy to 0 (would become "always advance") unless the base is already 0 (custom).
+    foxy_min = 0 if base_foxy == 0 else 1
+    foxy = _clamp_int(round(base_foxy + foxy_off), foxy_min, 20)
+    return bonnie, chicka, freddy, foxy
+
+
 @dataclass(slots=True)
 class JavaTickStepper:
     """Converts real dt milliseconds to Java-style 10ms ticks."""
@@ -24,22 +370,28 @@ class JavaTickStepper:
 def decrease_power(state: GameState) -> None:
     usage = state.office.usage
 
+    # Global tuning knob for how fast the battery drains.
+    # Lower => less energy consumption (applies to all modes, including Advanced AI).
+    drain_scale = 0.55
+
     # Port of Office.descreasepower() but driven by actual usage.
     if usage == 0:
         if not state.flags.nightmare:
-            state.office.power_remaining -= 0.0
+            base_drain = 0.0
         else:
-            state.office.power_remaining -= 0.1
+            base_drain = 0.1
     elif usage == 1:
-        state.office.power_remaining -= 0.5
+        base_drain = 0.5
     elif usage == 2:
-        state.office.power_remaining -= 1.0
+        base_drain = 1.0
     elif usage == 3:
-        state.office.power_remaining -= 2.0
+        base_drain = 2.0
     elif usage == 4:
-        state.office.power_remaining -= 2.3
+        base_drain = 2.3
     else:
-        state.office.power_remaining -= 2.5
+        base_drain = 2.5
+
+    state.office.power_remaining -= base_drain * drain_scale
 
     if state.office.power_remaining < 0:
         state.office.power_remaining = 0.0
@@ -54,6 +406,7 @@ def update_menu_transition(state: GameState, *, assets_play) -> None:
         state.timers.news_timer = 0
         state.flags.start_game = True
         state.flags.start_clicked = False
+        reset_advanced_ai_run(state)
         assets_play("blip.wav")
 
 
@@ -244,6 +597,13 @@ def update_camera_interference(state: GameState) -> None:
     # Tiny jitter helps sell the "distortion" effect.
     state.timers.camera_interference_offset_x = random.randint(-1, 1)
     state.timers.camera_interference_offset_y = random.randint(-1, 1)
+
+
+def update_camera_blackout(state: GameState) -> None:
+    """Decrements the short camera blackout timer."""
+
+    if state.timers.camera_blackout_remaining > 0:
+        state.timers.camera_blackout_remaining -= 1
 
 
 def update_fan_animation(state: GameState) -> None:
@@ -532,6 +892,44 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
 
     difficulty = state.flags.difficulty
 
+    def trigger_camera_blackout(*, ticks: int) -> None:
+        if ticks <= 0:
+            return
+        if not state.office.monitor_up:
+            return
+        if state.flags.monitor_transition:
+            return
+        # Don't stack on top of strong switch-static.
+        if state.timers.static_remaining > 0:
+            return
+        state.timers.camera_blackout_remaining = max(state.timers.camera_blackout_remaining, ticks)
+
+    def set_ai(base: int) -> None:
+        bon, chi, fre, fox = _apply_advanced_ai_ias(
+            state,
+            base_bonnie=base,
+            base_chicka=base,
+            base_freddy=base,
+            base_foxy=base,
+        )
+        anims.bonnie.ia = bon
+        anims.chicka.ia = chi
+        anims.freddy.ia = fre
+        anims.foxy.ia = fox
+
+    def set_ai_custom(*, bonnie: int, chicka: int, freddy: int, foxy: int) -> None:
+        bon, chi, fre, fox = _apply_advanced_ai_ias(
+            state,
+            base_bonnie=bonnie,
+            base_chicka=chicka,
+            base_freddy=freddy,
+            base_foxy=foxy,
+        )
+        anims.bonnie.ia = bon
+        anims.chicka.ia = chi
+        anims.freddy.ia = fre
+        anims.foxy.ia = fox
+
     # Foxy run-camera event (Noche2/Noche4): only start when Foxy is actually ready
     # (stage 3). Once started, the sequence continues deterministically.
     should_start_foxy_run = (
@@ -574,7 +972,8 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
             else:
                 assets_play("FoxyKnock.wav")
                 if state.flags.noche4:
-                    state.office.power_remaining -= 6
+                    # Power hit tuning (keep consistent with global lower drain).
+                    state.office.power_remaining -= 6 * 0.55
                     if state.office.power_remaining < 0:
                         state.office.power_remaining = 0
                 anims.foxy.stage = 1
@@ -583,129 +982,165 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
 
     # Night 1 baseline AI values (from Noche1.run): Main.Ai = 3
     if state.flags.noche1 and not (state.flags.noche2 or state.flags.noche3 or state.flags.noche4 or state.flags.custom):
-        anims.bonnie.ia = 3
-        anims.chicka.ia = 3
-        anims.freddy.ia = 3
-        anims.foxy.ia = 3
+        set_ai(3)
 
         state.timers.bonnie_tick += 1
         if state.timers.bonnie_tick >= difficulty:
             state.timers.bonnie_tick = 0
+            before = anims.bonnie.in_room
             anims.bonnie.tick2(office=state.office, chicka_in_room=anims.chicka.in_room, freddy_in_room=anims.freddy.in_room)
+            if anims.bonnie.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
         state.timers.chicka_tick += 1
         if state.timers.chicka_tick >= difficulty:
             state.timers.chicka_tick = 0
+            before = anims.chicka.in_room
             anims.chicka.tick(office=state.office, bonnie_in_room=anims.bonnie.in_room, freddy_in_room=anims.freddy.in_room)
+            if anims.chicka.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
     # Night 2: AI=5, Freddy ticks at (Difficulty-200), Foxy ticks at Difficulty
     if state.flags.noche2:
-        anims.bonnie.ia = 5
-        anims.chicka.ia = 5
-        anims.freddy.ia = 5
-        anims.foxy.ia = 5
+        set_ai(5)
 
         freddy_threshold = max(1, difficulty - 200)
         state.timers.freddy_tick += 1
         if state.timers.freddy_tick >= freddy_threshold:
             state.timers.freddy_tick = 0
+            before = anims.freddy.in_room
             anims.freddy.tick(office=state.office, chicka_in_room=anims.chicka.in_room, bonnie_in_room=anims.bonnie.in_room)
+            if anims.freddy.in_room != before:
+                assets_play("laught.wav")
 
         state.timers.foxy_tick += 1
         if state.timers.foxy_tick >= difficulty:
             state.timers.foxy_tick = 0
+            before_stage = anims.foxy.stage
             advanced = anims.foxy.tick(office=state.office, camera_location=state.flags.camera_location)
             if advanced:
                 assets_play("tatan.wav")
+            if anims.foxy.stage != before_stage:
+                trigger_camera_blackout(ticks=6)
 
         return
 
     # Night 3: AI=7, Bonnie tick1 every 1000 ticks with 10sec sound, Chicka tick1 at Difficulty
     if state.flags.noche3:
-        anims.bonnie.ia = 7
-        anims.chicka.ia = 7
-        anims.freddy.ia = 7
-        anims.foxy.ia = 7
+        set_ai(7)
 
         if state.timers.bonnie_tick < 1000:
             if state.timers.bonnie_tick == 0 and anims.bonnie.in_room != 8:
                 assets_play("10sec.wav")
             state.timers.bonnie_tick += 1
         if state.timers.bonnie_tick >= 1000:
+            before = anims.bonnie.in_room
             anims.bonnie.tick1(office=state.office)
+            if anims.bonnie.in_room != before:
+                trigger_camera_blackout(ticks=6)
             state.timers.bonnie_tick = 0
 
         state.timers.chicka_tick += 1
         if state.timers.chicka_tick >= difficulty:
             state.timers.chicka_tick = 0
+            before = anims.chicka.in_room
             moved = anims.chicka.tick1(office=state.office, bonnie_in_room=anims.bonnie.in_room, freddy_in_room=anims.freddy.in_room)
             if moved:
                 assets_play("nose.wav")
+            if anims.chicka.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
         return
 
     # Night 4: AI=9, Bonnie tick2 at Difficulty, Chicka tick2 at Difficulty, Freddy tick at (Difficulty-200), Foxy tick1 at Difficulty
     if state.flags.noche4:
-        anims.bonnie.ia = 9
-        anims.chicka.ia = 9
-        anims.freddy.ia = 9
-        anims.foxy.ia = 9
+        set_ai(9)
 
         state.timers.bonnie_tick += 1
         if state.timers.bonnie_tick >= difficulty:
             state.timers.bonnie_tick = 0
+            before = anims.bonnie.in_room
             anims.bonnie.tick2(office=state.office, chicka_in_room=anims.chicka.in_room, freddy_in_room=anims.freddy.in_room)
+            if anims.bonnie.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
         state.timers.chicka_tick += 1
         if state.timers.chicka_tick >= difficulty:
             state.timers.chicka_tick = 0
+            before = anims.chicka.in_room
             anims.chicka.tick2(office=state.office, bonnie_in_room=anims.bonnie.in_room, freddy_in_room=anims.freddy.in_room)
+            if anims.chicka.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
         freddy_threshold = max(1, difficulty - 200)
         state.timers.freddy_tick += 1
         if state.timers.freddy_tick >= freddy_threshold:
             state.timers.freddy_tick = 0
+            before = anims.freddy.in_room
             anims.freddy.tick(office=state.office, chicka_in_room=anims.chicka.in_room, bonnie_in_room=anims.bonnie.in_room)
+            if anims.freddy.in_room != before:
+                assets_play("laught.wav")
 
         state.timers.foxy_tick += 1
         if state.timers.foxy_tick >= difficulty:
             state.timers.foxy_tick = 0
+            before_stage = anims.foxy.stage
             advanced = anims.foxy.tick1(office=state.office, camera_location=state.flags.camera_location)
             if advanced:
                 assets_play("tatan.wav")
+            if anims.foxy.stage != before_stage:
+                trigger_camera_blackout(ticks=6)
+
+        # If Bonnie is right at the left door on Night 4, briefly disrupt the cameras.
+        if state.office.monitor_up and anims.bonnie.in_room == 8:
+            trigger_camera_blackout(ticks=20)
 
         return
 
     # Custom night: take AI from menu values.
     if state.flags.custom:
-        anims.freddy.ia = state.menu.numfred
-        anims.bonnie.ia = state.menu.numbon
-        anims.chicka.ia = state.menu.numchick
-        anims.foxy.ia = state.menu.numfox
+        set_ai_custom(
+            freddy=state.menu.numfred,
+            bonnie=state.menu.numbon,
+            chicka=state.menu.numchick,
+            foxy=state.menu.numfox,
+        )
 
         state.timers.bonnie_tick += 1
         if state.timers.bonnie_tick >= difficulty:
             state.timers.bonnie_tick = 0
+            before = anims.bonnie.in_room
             anims.bonnie.tick2(office=state.office, chicka_in_room=anims.chicka.in_room, freddy_in_room=anims.freddy.in_room)
+            if anims.bonnie.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
         state.timers.chicka_tick += 1
         if state.timers.chicka_tick >= difficulty:
             state.timers.chicka_tick = 0
+            before = anims.chicka.in_room
             anims.chicka.tick2(office=state.office, bonnie_in_room=anims.bonnie.in_room, freddy_in_room=anims.freddy.in_room)
+            if anims.chicka.in_room != before:
+                trigger_camera_blackout(ticks=6)
 
         # Freddy ticks a bit faster in later nights in the Java code; approximate with (difficulty - 200) floor.
         freddy_threshold = max(1, difficulty - 200)
         state.timers.freddy_tick += 1
         if state.timers.freddy_tick >= freddy_threshold:
             state.timers.freddy_tick = 0
+            before = anims.freddy.in_room
             anims.freddy.tick(office=state.office, chicka_in_room=anims.chicka.in_room, bonnie_in_room=anims.bonnie.in_room)
+            if anims.freddy.in_room != before:
+                assets_play("laught.wav")
 
         state.timers.foxy_tick += 1
         if state.timers.foxy_tick >= difficulty:
             state.timers.foxy_tick = 0
+            before_stage = anims.foxy.stage
             advanced = anims.foxy.tick(office=state.office, camera_location=state.flags.camera_location)
             if advanced:
                 assets_play("tatan.wav")
+            if anims.foxy.stage != before_stage:
+                trigger_camera_blackout(ticks=6)
 
         # Rare Golden Freddy event when the easter-egg configuration is selected.
         if (
@@ -870,13 +1305,11 @@ def update_game_clock(state: GameState, *, assets_play) -> None:
     if state.timers.game_timer < 360000:
         state.timers.game_timer += 11
 
-    # Java plays the 6AM sound during the 5AM window.
-    if (not state.timers.sixam_played) and (state.timers.game_timer >= 300000):
-        state.timers.sixam_played = True
-        assets_play("6-Am.wav")
-
     if state.timers.game_timer >= 360000:
         # Enter win mode.
+        if not state.timers.sixam_played:
+            state.timers.sixam_played = True
+            assets_play("6-Am.wav")
         state.flags.game_win = True
         state.flags.monitor_transition = False
         state.office.monitor_up = False

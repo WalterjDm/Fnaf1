@@ -9,10 +9,13 @@ from .assets import AssetManager
 from .constants import FPS, JAVA_TICK_MS, WINDOW_HEIGHT, WINDOW_WIDTH
 from .logic import (
     JavaTickStepper,
+    reset_advanced_ai_run,
+    update_camera_blackout,
     update_camera_interference,
     update_camera_static,
     update_camera_pan,
     update_ambient_audio,
+    update_advanced_ai,
     update_animatronics,
     update_death,
     update_door_animation,
@@ -344,6 +347,14 @@ def main() -> int:
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_BACKSPACE:
                 if (not state.flags.if_loading) and (not state.flags.start_game) and state.menu.costom1:
                     state.menu.costom1 = False
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F5:
+                # Toggle adaptive "advanced AI" at the start (menu).
+                if (not state.flags.if_loading) and (not state.flags.start_game):
+                    state.flags.advanced_ai = not state.flags.advanced_ai
+                    reset_advanced_ai_run(state)
+                    assets.play("blip.wav")
+                    print(f"[Advanced AI] {'ON' if state.flags.advanced_ai else 'OFF'}")
+                    save_progress(repo_root, state)
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_F2:
                 # Hard reset: clear save + return to a fresh menu state.
                 clear_progress(repo_root)
@@ -394,6 +405,7 @@ def main() -> int:
                 save_progress(repo_root, state)
             update_monitor_transition(state)
             update_camera_static(state, assets_stop=assets.stop)
+            update_camera_blackout(state)
             update_camera_interference(state)
             update_camera_pan(state)
             update_office_pan(state)
@@ -402,8 +414,13 @@ def main() -> int:
             update_power(state)
             update_powerout_flicker(state, assets_play=assets.play, assets_stop=assets.stop)
             update_looping_sfx(state, assets_play=assets.play, assets_stop=assets.stop)
+            update_advanced_ai(state, anims, assets_play=assets.play)
             update_animatronics(state, anims, assets_play=assets.play)
             update_death(state, anims, assets_stop=assets.stop)
+
+            # Persist learned Advanced AI model on run end (loss).
+            if state.flags.lose_screen and state.timers.lose_ticks == 0:
+                save_progress(repo_root, state)
 
         renderer.draw(screen, state, anims)
         pygame.display.flip()

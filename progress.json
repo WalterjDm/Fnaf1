@@ -1,9 +1,14 @@
 {
-  "version": 1,
+  "version": 3,
   "contu": true,
   "costom": true,
   "noche1_unlocked": true,
   "noche2_unlocked": true,
   "noche3_unlocked": true,
-  "noche4_unlocked": true
+  "noche4_unlocked": true,
+  "advanced_ai_enabled": false,
+  "advanced_ai_model": {
+    "common": -3.0,
+    "foxy": 1.7179629444447715
+  }
 }

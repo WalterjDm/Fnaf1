@@ -12,6 +12,9 @@ class Renderer:
     def __init__(self, assets: AssetManager):
         self.assets = assets
 
+        # HUD font (used for numeric overlays like USE level and AI indicators)
+        self._hud_font = pygame.font.Font(None, 26)
+
         # Menu assets
         self.img_loading = assets.image("jump.jpg")
         # Main menu background animation frames
@@ -497,7 +500,7 @@ class Renderer:
         screen.blit(self.img_am, (1220, 31))
 
     def _draw_power(self, screen: pygame.Surface, state: GameState) -> None:
-        # Usage (left-bottom)
+        # Usage (left-bottom) - original bar images
         usage = int(state.office.usage)
         if usage == 1:
             screen.blit(self.img_use_1, (90, 672))
@@ -514,73 +517,33 @@ class Renderer:
         screen.blit(self.img_power_left, (10, 650))
         screen.blit(self.img_percent_sign, (215, 650))
 
-        # Power percentage sprite (Window.java uses 5% buckets)
-        p = float(state.office.power_remaining)
-        if p <= 0:
-            img = self.pct_0
-            x = 160
-        elif p <= 5:
-            img = self.pct_5
-            x = 160
-        elif p <= 10:
-            img = self.pct_10
-            x = 160
-        elif p <= 15:
-            img = self.pct_15
-            x = 160
-        elif p <= 20:
-            img = self.pct_20
-            x = 160
-        elif p <= 25:
-            img = self.pct_25
-            x = 160
-        elif p <= 30:
-            img = self.pct_30
-            x = 160
-        elif p <= 35:
-            img = self.pct_35
-            x = 160
-        elif p <= 40:
-            img = self.pct_40
-            x = 160
-        elif p <= 45:
-            img = self.pct_45
-            x = 160
-        elif p <= 50:
-            img = self.pct_50
-            x = 160
-        elif p <= 55:
-            img = self.pct_55
-            x = 160
-        elif p <= 60:
-            img = self.pct_60
-            x = 160
-        elif p <= 65:
-            img = self.pct_65
-            x = 160
-        elif p <= 70:
-            img = self.pct_70
-            x = 160
-        elif p <= 75:
-            img = self.pct_75
-            x = 160
-        elif p <= 80:
-            img = self.pct_80
-            x = 160
-        elif p <= 85:
-            img = self.pct_85
-            x = 160
-        elif p <= 90:
-            img = self.pct_90
-            x = 160
-        elif p <= 95:
-            img = self.pct_95
-            x = 157
-        else:
-            img = self.pct_100
-            x = 157
+        fg = (235, 235, 235)
+        shadow = (0, 0, 0)
 
-        screen.blit(img, (x, 646))
+        # Advanced AI indicators
+        has_model = (abs(state.ai.learned_offset_common) > 1e-6) or (abs(state.ai.learned_offset_foxy) > 1e-6)
+        if state.flags.advanced_ai:
+            label = "AI+ ON"
+        elif has_model:
+            label = "AI SAVED"
+        else:
+            label = ""
+
+        if label:
+            t = self._hud_font.render(label, True, fg)
+            s = self._hud_font.render(label, True, shadow)
+            screen.blit(s, (12, 622))
+            screen.blit(t, (10, 620))
+
+        # Power percentage as numeric text (requested instead of number sprites)
+        p = int(max(0.0, min(100.0, float(state.office.power_remaining))))
+        power_text = str(p)
+        txt = self._hud_font.render(power_text, True, fg)
+        sh = self._hud_font.render(power_text, True, shadow)
+        # Right-align near the old sprite position.
+        x = 210 - txt.get_width()
+        screen.blit(sh, (x + 2, 648))
+        screen.blit(txt, (x, 646))
 
     def _draw_office(self, screen: pygame.Surface, state: GameState, anims: Animatronics) -> None:
         office_view = state.flags.office_view
@@ -627,6 +590,11 @@ class Renderer:
             screen.blit(self.right_door_frames[rf - 1], (office_view + 1270, 0))
 
     def _draw_cameras(self, screen: pygame.Surface, state: GameState, anims: Animatronics) -> None:
+        # Brief blackout during fast camera image transitions (anim movement).
+        if state.timers.camera_blackout_remaining > 0:
+            screen.fill((0, 0, 0))
+            return
+
         loc = state.flags.camera_location
         cam_x = state.flags.camera_position - 200
 

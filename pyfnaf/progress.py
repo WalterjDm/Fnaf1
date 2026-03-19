@@ -30,6 +30,29 @@ def apply_progress_to_state(state: GameState, data: dict) -> None:
     if menu.noche2_unlocked or menu.noche3_unlocked or menu.noche4_unlocked:
         menu.contu = True
 
+    # Advanced AI model (optional, backward compatible)
+    model = data.get("advanced_ai_model")
+    has_model = False
+    if isinstance(model, dict):
+        common = model.get("common")
+        foxy = model.get("foxy")
+        if isinstance(common, (int, float)):
+            v = float(common)
+            state.ai.learned_offset_common = max(-3.0, min(3.0, v))
+            has_model = has_model or (abs(state.ai.learned_offset_common) > 1e-6)
+        if isinstance(foxy, (int, float)):
+            v = float(foxy)
+            state.ai.learned_offset_foxy = max(-3.0, min(3.0, v))
+            has_model = has_model or (abs(state.ai.learned_offset_foxy) > 1e-6)
+
+    # Advanced AI enabled (optional). If a learned model exists but the flag isn't present,
+    # auto-enable so the saved learning applies across all nights (backward compatible).
+    enabled = data.get("advanced_ai_enabled")
+    if isinstance(enabled, bool):
+        state.flags.advanced_ai = enabled
+    elif has_model:
+        state.flags.advanced_ai = True
+
 
 def load_progress(repo_root: Path) -> dict | None:
     path = progress_path(repo_root)
@@ -51,13 +74,18 @@ def save_progress(repo_root: Path, state: GameState) -> None:
     path = progress_path(repo_root)
 
     data = {
-        "version": 1,
+        "version": 3,
         "contu": bool(state.menu.contu),
         "costom": bool(state.menu.costom),
         "noche1_unlocked": bool(state.menu.noche1_unlocked),
         "noche2_unlocked": bool(state.menu.noche2_unlocked),
         "noche3_unlocked": bool(state.menu.noche3_unlocked),
         "noche4_unlocked": bool(state.menu.noche4_unlocked),
+        "advanced_ai_enabled": bool(state.flags.advanced_ai),
+        "advanced_ai_model": {
+            "common": float(state.ai.learned_offset_common),
+            "foxy": float(state.ai.learned_offset_foxy),
+        },
     }
 
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")

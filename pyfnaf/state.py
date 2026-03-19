@@ -96,6 +96,70 @@ class GameFlags:
     # Post-death screen
     lose_screen: bool = False
 
+    # Advanced AI (adaptive difficulty)
+    advanced_ai: bool = False
+
+
+@dataclass(slots=True)
+class AdvancedAIState:
+    """Online player telemetry + lightweight adaptive difficulty state.
+
+    Keeps learning across runs in the same process; learned offsets can be saved
+    via `progress.json`.
+    """
+
+    # Per-run telemetry
+    ticks_in_run: int = 0
+    last_power_remaining: float = 100.0
+
+    ema_monitor_up: float = 0.0
+    ema_left_door_closed: float = 0.0
+    ema_right_door_closed: float = 0.0
+    ema_left_light_on: float = 0.0
+    ema_right_light_on: float = 0.0
+    ema_power_drain_per_tick: float = 0.0
+    ema_camera_switch_rate: float = 0.0
+
+    # Camera usage
+    camera_ticks: dict[str, int] = field(default_factory=dict)
+    total_camera_ticks: int = 0
+    last_camera_location: str = "Show Stage"
+
+    # Persistent learning (kept across nights/runs)
+    learned_offset_common: float = 0.0  # Bonnie/Chicka/Freddy (higher => harder)
+    learned_offset_foxy: float = 0.0  # Foxy is inverted in this port (lower ia => harder)
+
+    # Learning cadence
+    ticks_since_learn: int = 0
+
+    # Last computed difficulty signal (-1..+1). Positive => player doing well.
+    last_difficulty_signal: float = 0.0
+
+    # Movement nudge cooldown (Java ticks, 10ms each). Limits how often Advanced AI can
+    # "push" animatronics outside their normal pacing.
+    move_nudge_cooldown: int = 0
+
+    # Confusion SFX (used by Advanced AI)
+    confuse_sfx_cooldown: int = 0
+
+    def reset_run(self, *, initial_power_remaining: float = 100.0, camera_location: str = "Show Stage") -> None:
+        self.ticks_in_run = 0
+        self.last_power_remaining = float(initial_power_remaining)
+        self.ema_monitor_up = 0.0
+        self.ema_left_door_closed = 0.0
+        self.ema_right_door_closed = 0.0
+        self.ema_left_light_on = 0.0
+        self.ema_right_light_on = 0.0
+        self.ema_power_drain_per_tick = 0.0
+        self.ema_camera_switch_rate = 0.0
+        self.camera_ticks.clear()
+        self.total_camera_ticks = 0
+        self.last_camera_location = camera_location
+        self.ticks_since_learn = 0
+        self.last_difficulty_signal = 0.0
+        self.move_nudge_cooldown = 0
+        self.confuse_sfx_cooldown = 0
+
 
 @dataclass(slots=True)
 class Timers:
@@ -141,6 +205,9 @@ class Timers:
     static_remaining: int = 0
     static_frame: int = 1
     static_tick: int = 0
+
+    # Brief blackout when camera image changes (anim movement)
+    camera_blackout_remaining: int = 0
 
     # Camera interference (subtle static while the monitor is up)
     camera_interference_frame: int = 1  # 1..8
@@ -203,3 +270,4 @@ class GameState:
     timers: Timers = field(default_factory=Timers)
     office: OfficeState = field(default_factory=OfficeState)
     input: InputState = field(default_factory=InputState)
+    ai: AdvancedAIState = field(default_factory=AdvancedAIState)

@@ -96,7 +96,7 @@ class ChickaState:
 
         if self.in_room == 8 and office.door2open:
             self.in_room = 9
-            office.power_remaining -= 10
+            office.power_remaining -= 10 * 0.55
             self.player_death = False
             return
 
@@ -143,7 +143,7 @@ class ChickaState:
                 if self.in_room + 1 > 8:
                     return False
                 self.in_room = self.in_room + 1
-                office.power_remaining -= 1
+                office.power_remaining -= 1 * 0.55
                 return True
             return False
 
@@ -153,14 +153,14 @@ class ChickaState:
             if self.in_room + 1 > 8:
                 return False
             self.in_room = self.in_room + 1
-            office.power_remaining -= 1
+            office.power_remaining -= 1 * 0.55
             return True
 
         if rand2 == self.in_room:
             if bonnie_in_room == self.in_room + 1 or freddy_in_room == self.in_room + 1:
                 return False
             self.in_room = self.in_room - 1
-            office.power_remaining -= 1
+            office.power_remaining -= 1 * 0.55
             return True
 
         return moved
