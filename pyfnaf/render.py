@@ -573,9 +573,8 @@ class Renderer:
         screen.blit(bg, (office_view, 0))
 
         # Fan overlay (auto-aligned against 39.png; coordinates are in office-image space)
-        if bg is self.office_base:
-            fan_idx = state.timers.fan_frame % 3
-            screen.blit(self.fan_frames[fan_idx], (office_view + 780, 303))
+        fan_idx = state.timers.fan_frame % 3
+        screen.blit(self.fan_frames[fan_idx], (office_view + 780, 303))
 
         screen.blit(left_panel, (office_view, 250))
         screen.blit(right_panel, (office_view + 1490, 250))

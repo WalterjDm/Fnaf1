@@ -10,6 +10,7 @@ from .constants import FPS, JAVA_TICK_MS, WINDOW_HEIGHT, WINDOW_WIDTH
 from .logic import (
     JavaTickStepper,
     reset_advanced_ai_run,
+    update_ml_ai,
     update_camera_blackout,
     update_camera_interference,
     update_camera_static,
@@ -157,6 +158,7 @@ def _handle_game_click(state: GameState, x: int, y: int, assets: AssetManager) -
     # Camera location selection (only when monitor is up)
     if state.office.monitor_up:
         def set_cam(name: str) -> None:
+            prev = state.flags.camera_location
             state.flags.camera_location = name
             # Slightly longer camera-switch transition (visual static + sound)
             # 1 unit decrements every 2 Java ticks (~20ms), so 24 ~= 480ms.
@@ -166,6 +168,9 @@ def _handle_game_click(state: GameState, x: int, y: int, assets: AssetManager) -
             assets.play("blip.wav")
             assets.stop("Static2.wav")
             assets.play("Static2.wav")
+
+            if state.flags.ml_ai and prev != name:
+                state.ml.log_event("camera", frm=prev, to=name)
 
         if 923 <= x <= 973 and 343 <= y <= 377:
             set_cam("Show Stage")
@@ -196,10 +201,16 @@ def _handle_game_click(state: GameState, x: int, y: int, assets: AssetManager) -
     # Lights
     if 30 <= x <= 68 and 383 <= y <= 437:
         state.office.light1on = not state.office.light1on
+        if state.flags.ml_ai:
+            state.ml.left_light_toggles += 1
+            state.ml.log_event("light", side="left", on=bool(state.office.light1on))
         return
 
     if 1212 <= x <= 1246 and 383 <= y <= 437:
         state.office.light2on = not state.office.light2on
+        if state.flags.ml_ai:
+            state.ml.right_light_toggles += 1
+            state.ml.log_event("light", side="right", on=bool(state.office.light2on))
         return
 
     # Doors
@@ -208,12 +219,18 @@ def _handle_game_click(state: GameState, x: int, y: int, assets: AssetManager) -
         # Start door animation like Java (1..13 when closing, 13..0 when opening)
         state.timers.left_door_frame = 1 if (not state.office.door1open) else 13
         assets.play("Door.wav")
+        if state.flags.ml_ai:
+            state.ml.left_door_toggles += 1
+            state.ml.log_event("door", side="left", open=bool(state.office.door1open))
         return
 
     if 1212 <= x <= 1246 and 300 <= y <= 357:
         state.office.door2open = not state.office.door2open
         state.timers.right_door_frame = 1 if (not state.office.door2open) else 13
         assets.play("Door.wav")
+        if state.flags.ml_ai:
+            state.ml.right_door_toggles += 1
+            state.ml.log_event("door", side="right", open=bool(state.office.door2open))
         return
 
     # Nose easter egg
@@ -268,11 +285,15 @@ def _handle_mouse_motion(state: GameState, x: int, y: int, assets: AssetManager)
     assets.stop("Static2.wav")
 
     if not state.office.monitor_up:
+        if state.flags.ml_ai:
+            state.ml.log_event("monitor", target_up=True)
         state.flags.monitor_transition = True
         state.flags.monitor_target_up = True
         state.timers.monitor_frame = 1
         state.timers.monitor_tick = 0
     else:
+        if state.flags.ml_ai:
+            state.ml.log_event("monitor", target_up=False)
         state.flags.monitor_transition = True
         state.flags.monitor_target_up = False
         state.timers.monitor_frame = 7
@@ -355,12 +376,24 @@ def main() -> int:
                     assets.play("blip.wav")
                     print(f"[Advanced AI] {'ON' if state.flags.advanced_ai else 'OFF'}")
                     save_progress(repo_root, state)
+            elif event.type == pygame.KEYDOWN and event.key == pygame.K_F6:
+                # Toggle ML AI policy (menu only).
+                if (not state.flags.if_loading) and (not state.flags.start_game):
+                    state.flags.ml_ai = not state.flags.ml_ai
+                    state.ml.reset_run(initial_power_remaining=state.office.power_remaining)
+                    assets.play("blip.wav")
+                    print(f"[ML AI] {'ON' if state.flags.ml_ai else 'OFF'}")
+                    save_progress(repo_root, state)
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_F2:
-                # Hard reset: clear save + return to a fresh menu state.
+                # Hard reset: reinicia noches/menú, pero conserva lo aprendido (ML/Advanced AI).
                 clear_progress(repo_root)
                 stop_controlled_sounds()
                 state = GameState()
                 state.flags.if_loading = False
+                # Reaplicar aprendizaje persistido (si existe) después del reset.
+                data = load_progress(repo_root)
+                if data:
+                    apply_progress_to_state(state, data)
                 anims = Animatronics()
                 stepper = JavaTickStepper()
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_F3:
@@ -415,6 +448,7 @@ def main() -> int:
             update_powerout_flicker(state, assets_play=assets.play, assets_stop=assets.stop)
             update_looping_sfx(state, assets_play=assets.play, assets_stop=assets.stop)
             update_advanced_ai(state, anims, assets_play=assets.play)
+            update_ml_ai(state, anims, assets_play=assets.play)
             update_animatronics(state, anims, assets_play=assets.play)
             update_death(state, anims, assets_stop=assets.stop)
 

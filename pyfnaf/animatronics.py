@@ -133,6 +133,13 @@ class ChickaState:
             self.player_death = True
             return True
 
+        # Si la puerta derecha está cerrada, Chicka debe "irse" de la puerta
+        # (en el juego original no se queda pegada eternamente en la puerta).
+        if self.in_room == 8 and (not office.door2open):
+            self.in_room = 1 + int(random.random() * 7)
+            self.player_death = False
+            return True
+
         rand2 = 1 + int(random.random() * 20)
         moved = False
 

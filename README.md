@@ -14,6 +14,8 @@ This workspace contains a Python implementation of a FNAF-style game.
 
 `pip install -r requirements.txt`
 
+Note: this project uses `pygame-ce` (see `requirements.txt`), which provides the `pygame` import.
+
 3) Launch
 
 `python run_fnaf.py`
@@ -23,10 +25,13 @@ This workspace contains a Python implementation of a FNAF-style game.
 - Mouse: interact with menu and office buttons
 - `ESC`: quit
 - `F1` (hold): fast-forward the night clock (test helper)
-- `F2`: hard reset (clears saved progress)
+- `F2`: hard reset (resets unlocked nights/menu progress, but keeps learned AI)
 - `F3`: unlock all nights (menu only)
+- `F6`: toggle ML AI (menu only)
 - `Backspace`: back from Custom Night screen
 
 ## Save data
 
-Progress (unlocked nights) is stored in `progress.json` at the repo root.
+Progress (unlocked nights/menu flags) is stored in `progress.json` at the repo root.
+
+Learned AI data (Advanced AI offsets and ML bandit parameters) is also stored in `progress.json` and is intentionally preserved across runs.

@@ -99,6 +99,9 @@ class GameFlags:
     # Advanced AI (adaptive difficulty)
     advanced_ai: bool = False
 
+    # ML policy (online bandit) for animatronic pressure
+    ml_ai: bool = False
+
 
 @dataclass(slots=True)
 class AdvancedAIState:
@@ -159,6 +162,100 @@ class AdvancedAIState:
         self.last_difficulty_signal = 0.0
         self.move_nudge_cooldown = 0
         self.confuse_sfx_cooldown = 0
+
+
+@dataclass(slots=True)
+class MLPolicyState:
+    """Online learning policy state (contextual bandit-lite).
+
+    Learns across runs via persisted Beta(alpha,beta) parameters per context bucket
+    and animatronic action label.
+    """
+
+    # Per-run telemetry (kept independent from AdvancedAIState)
+    ticks_in_run: int = 0
+    last_power_remaining: float = 100.0
+
+    ema_monitor_up: float = 0.0
+    ema_left_door_closed: float = 0.0
+    ema_right_door_closed: float = 0.0
+
+    # Thompson-sampling parameters: bucket -> action -> [alpha, beta]
+    bandit: dict[str, dict[str, list[float]]] = field(default_factory=dict)
+
+    # --- Persisted player telemetry (helps ML understand the user) ---
+    # Aggregated stats
+    total_ticks: int = 0
+    camera_ticks: dict[str, int] = field(default_factory=dict)
+    total_camera_ticks: int = 0
+    camera_switches: int = 0
+    last_camera_location: str = ""
+
+    left_door_closed_ticks: int = 0
+    right_door_closed_ticks: int = 0
+    left_light_on_ticks: int = 0
+    right_light_on_ticks: int = 0
+
+    left_door_toggles: int = 0
+    right_door_toggles: int = 0
+    left_light_toggles: int = 0
+    right_light_toggles: int = 0
+
+    # Circular event log (bounded)
+    event_log: list[dict] = field(default_factory=list)
+    event_seq: int = 0
+    run_id: int = 0
+
+    # Pending outcome attribution for the last nudge
+    pending: dict | None = None
+
+    # Mecánica especial (estilo Noche 3): Bonnie puede "cargar" un salto a puerta
+    # tras un aviso (10sec.wav). Esto permite que el modo ML use esa mecánica
+    # independientemente de la noche actual.
+    bonnie_rush_ticks: int = 0
+
+    # Cooldown in Java ticks (limits how often ML can force a nudge)
+    nudge_cooldown: int = 0
+
+    def reset_run(self, *, initial_power_remaining: float = 100.0) -> None:
+        self.run_id += 1
+        self.ticks_in_run = 0
+        self.last_power_remaining = float(initial_power_remaining)
+        self.ema_monitor_up = 0.0
+        self.ema_left_door_closed = 0.0
+        self.ema_right_door_closed = 0.0
+        self.pending = None
+        self.nudge_cooldown = 0
+        self.bonnie_rush_ticks = 0
+        # Per-run camera edge tracking only (do not clear aggregated stats)
+        self.last_camera_location = ""
+
+    def log_event(self, event_type: str, **payload) -> None:
+        """Append an event to a capped circular log.
+
+        Stored in progress.json when ML is enabled.
+        """
+
+        if not isinstance(event_type, str) or not event_type:
+            return
+
+        self.event_seq += 1
+        e = {
+            "id": int(self.event_seq),
+            "run": int(self.run_id),
+            "t": int(self.ticks_in_run),
+            "type": event_type,
+        }
+        for k, v in payload.items():
+            if isinstance(k, str) and k:
+                e[k] = v
+
+        self.event_log.append(e)
+
+        # Keep only the last N events (avoid unbounded growth)
+        max_events = 800
+        if len(self.event_log) > max_events:
+            del self.event_log[: len(self.event_log) - max_events]
 
 
 @dataclass(slots=True)
@@ -271,3 +368,4 @@ class GameState:
     office: OfficeState = field(default_factory=OfficeState)
     input: InputState = field(default_factory=InputState)
     ai: AdvancedAIState = field(default_factory=AdvancedAIState)
+    ml: MLPolicyState = field(default_factory=MLPolicyState)
