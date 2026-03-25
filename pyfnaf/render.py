@@ -402,7 +402,8 @@ class Renderer:
 
         # Arrow highlights (mirrors Window.paintComponent positions)
         if state.menu.arrow == 1:
-            screen.blit(self.img_arrow, (30, 383))
+            # Center the arrow against the "New Game" row.
+            screen.blit(self.img_arrow, (30, 409))
         elif state.menu.arrow == 2:
             screen.blit(self.img_arrow, (30, 455))
         elif state.menu.arrow == 3:

@@ -19,7 +19,8 @@ def apply_progress_to_state(state: GameState, data: dict) -> None:
 
     # Defaults are already set in MenuState; only override if present.
     menu.contu = bool(data.get("contu", menu.contu))
-    menu.costom = bool(data.get("costom", menu.costom))
+    # Custom Night is intentionally disabled.
+    menu.costom = False
 
     menu.noche1_unlocked = bool(data.get("noche1_unlocked", menu.noche1_unlocked))
     menu.noche2_unlocked = bool(data.get("noche2_unlocked", menu.noche2_unlocked))
@@ -156,7 +157,8 @@ def save_progress(repo_root: Path, state: GameState) -> None:
     data = {
         "version": 3,
         "contu": bool(state.menu.contu),
-        "costom": bool(state.menu.costom),
+        # Custom Night is disabled; keep this false for compatibility with old saves.
+        "costom": False,
         "noche1_unlocked": bool(state.menu.noche1_unlocked),
         "noche2_unlocked": bool(state.menu.noche2_unlocked),
         "noche3_unlocked": bool(state.menu.noche3_unlocked),

@@ -39,6 +39,10 @@ from .state import GameState
 
 
 def _handle_menu_click(state: GameState, x: int, y: int, *, on_progress_change=None) -> None:
+    # Custom Night is intentionally disabled.
+    state.menu.costom1 = False
+    state.menu.costom = False
+
     if not state.menu.costom1:
         # New game
         if (not state.flags.start_game) and 100 <= x <= 310 and 400 <= y <= 450:
@@ -86,20 +90,8 @@ def _handle_menu_click(state: GameState, x: int, y: int, *, on_progress_change=N
                 state.flags.start_clicked = True
                 return
 
-        # Open custom night menu
-        if (not state.flags.start_game) and 100 <= x <= 310 and 590 <= y <= 650 and state.menu.costom:
-            state.menu.costom1 = True
-            return
-
-        # Unlock nights (name icon)
+        # Debug bulk-unlock click (name icon) intentionally disabled to preserve progression.
         if (not state.flags.start_game) and 1050 <= x <= 1120 and 700 <= y <= 800:
-            state.menu.contu = True
-            state.menu.costom = True
-            state.menu.noche2_unlocked = True
-            state.menu.noche3_unlocked = True
-            state.menu.noche4_unlocked = True
-            if on_progress_change is not None:
-                on_progress_change()
             return
 
     else:
@@ -111,36 +103,78 @@ def _handle_menu_click(state: GameState, x: int, y: int, *, on_progress_change=N
 
         # Custom AI adjusters (very close to Main.mouseClicked)
         if not state.flags.start_game:
-            if 280 <= x <= 340 and 500 <= y <= 540 and state.menu.numfred < 20:
-                state.menu.numfred += 1
-                return
-            if 120 <= x <= 230 and 500 <= y <= 540 and state.menu.numfred > 0:
-                state.menu.numfred -= 1
-                return
+            # Click zones follow the actual rendered custom arrow sprite geometry.
+            # Each column draws flech1.png (209x65) at x in (110, 394, 678, 957), y=525.
+            # Top row arrows = AI level, bottom row arrows = behavior/night selector.
+            def _inside(rect: tuple[int, int, int, int]) -> bool:
+                rx1, rx2, ry1, ry2 = rect
+                return rx1 <= x <= rx2 and ry1 <= y <= ry2
 
-            if 550 <= x <= 600 and 500 <= y <= 540 and state.menu.numbon < 20:
-                state.menu.numbon += 1
-                return
-            if 400 <= x <= 420 and 500 <= y <= 540 and state.menu.numbon > 0:
-                state.menu.numbon -= 1
-                return
+            def _clamp_night(v: int) -> int:
+                return 1 if v < 1 else 4 if v > 4 else v
 
-            if 840 <= x <= 870 and 500 <= y <= 540 and state.menu.numchick < 20:
-                state.menu.numchick += 1
-                return
-            if 660 <= x <= 710 and 500 <= y <= 540 and state.menu.numchick > 0:
-                state.menu.numchick -= 1
-                return
+            columns = [
+                {
+                    "x": 110,
+                    "ai_get": lambda: state.menu.numfred,
+                    "ai_set": lambda v: setattr(state.menu, "numfred", v),
+                    "night_get": lambda: state.menu.nightnumfred,
+                    "night_set": lambda v: setattr(state.menu, "nightnumfred", v),
+                },
+                {
+                    "x": 394,
+                    "ai_get": lambda: state.menu.numbon,
+                    "ai_set": lambda v: setattr(state.menu, "numbon", v),
+                    "night_get": lambda: state.menu.nightnumbon,
+                    "night_set": lambda v: setattr(state.menu, "nightnumbon", v),
+                },
+                {
+                    "x": 678,
+                    "ai_get": lambda: state.menu.numchick,
+                    "ai_set": lambda v: setattr(state.menu, "numchick", v),
+                    "night_get": lambda: state.menu.nightnumchick,
+                    "night_set": lambda v: setattr(state.menu, "nightnumchick", v),
+                },
+                {
+                    "x": 957,
+                    "ai_get": lambda: state.menu.numfox,
+                    "ai_set": lambda v: setattr(state.menu, "numfox", v),
+                    "night_get": lambda: state.menu.nightnumfox,
+                    "night_set": lambda v: setattr(state.menu, "nightnumfox", v),
+                },
+            ]
 
-            if 1130 <= x <= 1155 and 500 <= y <= 540 and state.menu.numfox < 20:
-                state.menu.numfox += 1
-                return
-            if 985 <= x <= 1000 and 500 <= y <= 540 and state.menu.numfox > 0:
-                state.menu.numfox -= 1
-                return
+            for col in columns:
+                x0 = col["x"]
+                # flech1.png geometry per row:
+                # left arrow ~ [x0, x0+56], right arrow ~ [x0+151, x0+208]
+                ai_dec = (x0, x0 + 56, 525, 557)
+                ai_inc = (x0 + 151, x0 + 208, 525, 557)
+                night_dec = (x0, x0 + 56, 558, 590)
+                night_inc = (x0 + 151, x0 + 208, 558, 590)
 
-            # Start custom
-            if 1130 <= x <= 1155 and 600 <= y <= 800:
+                if _inside(ai_inc):
+                    cur = int(col["ai_get"]())
+                    if cur < 20:
+                        col["ai_set"](cur + 1)
+                    return
+                if _inside(ai_dec):
+                    cur = int(col["ai_get"]())
+                    if cur > 0:
+                        col["ai_set"](cur - 1)
+                    return
+
+                if _inside(night_inc):
+                    cur = int(col["night_get"]())
+                    col["night_set"](_clamp_night(cur + 1))
+                    return
+                if _inside(night_dec):
+                    cur = int(col["night_get"]())
+                    col["night_set"](_clamp_night(cur - 1))
+                    return
+
+            # Start custom (READY button at bottom-right of the custom screen)
+            if 1060 <= x <= 1275 and 640 <= y <= 719:
                 state.flags.noche1 = state.flags.noche2 = state.flags.noche3 = state.flags.noche4 = False
                 state.flags.custom = True
                 state.flags.start_clicked = True
@@ -397,15 +431,8 @@ def main() -> int:
                 anims = Animatronics()
                 stepper = JavaTickStepper()
             elif event.type == pygame.KEYDOWN and event.key == pygame.K_F3:
-                # Unlock everything.
-                if (not state.flags.if_loading) and (not state.flags.start_game):
-                    state.menu.contu = True
-                    state.menu.costom = True
-                    state.menu.noche1_unlocked = True
-                    state.menu.noche2_unlocked = True
-                    state.menu.noche3_unlocked = True
-                    state.menu.noche4_unlocked = True
-                    save_progress(repo_root, state)
+                # Bulk unlock intentionally disabled to preserve normal night progression.
+                pass
             elif event.type == pygame.MOUSEMOTION:
                 if not state.flags.if_loading:
                     _handle_mouse_motion(state, event.pos[0], event.pos[1], assets)
@@ -418,6 +445,11 @@ def main() -> int:
                     _handle_menu_click(state, x, y, on_progress_change=lambda: save_progress(repo_root, state))
                 else:
                     _handle_game_click(state, x, y, assets)
+
+        # Enforce disabled Custom Night at runtime (also guards old save files).
+        state.menu.costom = False
+        state.menu.costom1 = False
+        state.flags.custom = False
 
         java_ticks = stepper.advance(dt_ms, java_tick_ms=JAVA_TICK_MS)
         for _ in range(java_ticks):

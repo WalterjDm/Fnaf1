@@ -1968,6 +1968,13 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
         anims.freddy.ia = fre
         anims.foxy.ia = fox
 
+    # If Pirate Cove is currently being watched, refresh a 5s freeze timer.
+    # This makes Foxy delay his movement and resets the timer every time the player checks.
+    if state.office.monitor_up and state.flags.camera_location == "Pirate Cove":
+        state.timers.foxy_watch_freeze = 500
+    elif state.timers.foxy_watch_freeze > 0:
+        state.timers.foxy_watch_freeze -= 1
+
     # Evento de "Foxy run" en cámara (Noche 2/Noche 4): solo iniciar cuando Foxy
     # realmente está listo (stage 3). Una vez iniciado, la secuencia continúa determinísticamente.
     should_start_foxy_run = (
@@ -1991,6 +1998,8 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
     if should_start_foxy_run:
         state.timers.foxy_run_frame = 1
         state.timers.foxy_run_tick = 0
+        # Keep Foxy at attack-ready stage until door resolution happens.
+        anims.foxy.stage = 3
         assets_play("correr.wav")
 
     # Avanzar la secuencia del run si está en progreso.
@@ -2006,8 +2015,6 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
                 state.timers.foxy_run_tick = 0
                 state.timers.foxy_time = True
                 state.timers.foxy_time_timer = 0
-                # Evitar que el run se re-dispare mientras Foxy se resuelve.
-                anims.foxy.stage = 0
 
     # Timer de resolución del ataque de Foxy
     if state.timers.foxy_time:
@@ -2017,6 +2024,8 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
         if state.timers.foxy_time_timer >= threshold:
             if state.office.door1open:
                 anims.foxy.player_death = True
+                # Ataque resuelto (muerte): no seguir procesando el timer.
+                state.timers.foxy_time = False
             else:
                 assets_play("FoxyKnock.wav")
                 if state.flags.noche4:
@@ -2024,6 +2033,7 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
                     state.office.power_remaining -= 6 * 0.55
                     if state.office.power_remaining < 0:
                         state.office.power_remaining = 0
+                # After hitting the closed door, Foxy returns to his cove.
                 anims.foxy.stage = 1
                 state.timers.foxy_time = False
             state.timers.foxy_time_timer = 0
@@ -2058,6 +2068,26 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
     if state.flags.noche2:
         set_ai(5)
 
+        state.timers.bonnie_tick += 1
+        if state.timers.bonnie_tick >= difficulty:
+            state.timers.bonnie_tick = 0
+            view_before = camera_view_key()
+            before = anims.bonnie.in_room
+            anims.bonnie.tick2(office=state.office, chicka_in_room=anims.chicka.in_room, freddy_in_room=anims.freddy.in_room)
+            moved_bon = moved_bon or (anims.bonnie.in_room != before)
+            if anims.bonnie.in_room != before and camera_view_key() != view_before:
+                trigger_camera_blackout(ticks=6)
+
+        state.timers.chicka_tick += 1
+        if state.timers.chicka_tick >= difficulty:
+            state.timers.chicka_tick = 0
+            view_before = camera_view_key()
+            before = anims.chicka.in_room
+            anims.chicka.tick(office=state.office, bonnie_in_room=anims.bonnie.in_room, freddy_in_room=anims.freddy.in_room)
+            moved_chi = moved_chi or (anims.chicka.in_room != before)
+            if anims.chicka.in_room != before and camera_view_key() != view_before:
+                trigger_camera_blackout(ticks=6)
+
         freddy_threshold = max(1, difficulty - 200)
         state.timers.freddy_tick += 1
         if state.timers.freddy_tick >= freddy_threshold:
@@ -2071,14 +2101,15 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
         state.timers.foxy_tick += 1
         if state.timers.foxy_tick >= difficulty:
             state.timers.foxy_tick = 0
-            view_before = camera_view_key()
-            before_stage = anims.foxy.stage
-            advanced = anims.foxy.tick(office=state.office, camera_location=state.flags.camera_location)
-            if advanced:
-                assets_play("tatan.wav")
-            moved_fox = moved_fox or (anims.foxy.stage != before_stage)
-            if anims.foxy.stage != before_stage and camera_view_key() != view_before:
-                trigger_camera_blackout(ticks=6)
+            if state.timers.foxy_watch_freeze <= 0:
+                view_before = camera_view_key()
+                before_stage = anims.foxy.stage
+                advanced = anims.foxy.tick(office=state.office, camera_location=state.flags.camera_location)
+                if advanced:
+                    assets_play("tatan.wav")
+                moved_fox = moved_fox or (anims.foxy.stage != before_stage)
+                if anims.foxy.stage != before_stage and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=6)
 
         _resolve_camera_zone_conflicts()
 
@@ -2154,14 +2185,15 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
         state.timers.foxy_tick += 1
         if state.timers.foxy_tick >= difficulty:
             state.timers.foxy_tick = 0
-            view_before = camera_view_key()
-            before_stage = anims.foxy.stage
-            advanced = anims.foxy.tick1(office=state.office, camera_location=state.flags.camera_location)
-            if advanced:
-                assets_play("tatan.wav")
-            moved_fox = moved_fox or (anims.foxy.stage != before_stage)
-            if anims.foxy.stage != before_stage and camera_view_key() != view_before:
-                trigger_camera_blackout(ticks=6)
+            if state.timers.foxy_watch_freeze <= 0:
+                view_before = camera_view_key()
+                before_stage = anims.foxy.stage
+                advanced = anims.foxy.tick1(office=state.office, camera_location=state.flags.camera_location)
+                if advanced:
+                    assets_play("tatan.wav")
+                moved_fox = moved_fox or (anims.foxy.stage != before_stage)
+                if anims.foxy.stage != before_stage and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=6)
 
         # If Bonnie is right at the left door on Night 4, briefly disrupt the cameras.
         if state.office.monitor_up and anims.bonnie.in_room == 8:
@@ -2450,7 +2482,7 @@ def update_game_win(state: GameState, anims: Animatronics, *, assets_stop) -> bo
     elif state.flags.noche4:
         state.menu.contu = True
         state.menu.noche4_unlocked = True
-        state.menu.costom = True
+        state.menu.costom = False
 
     state.menu.contu1 = False
 

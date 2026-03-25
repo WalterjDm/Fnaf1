@@ -297,6 +297,8 @@ class Timers:
     # Foxy run sequence (simplified)
     foxy_time: bool = False
     foxy_time_timer: int = 0
+    # After checking Pirate Cove, Foxy movement is frozen for 5 seconds (500 Java ticks).
+    foxy_watch_freeze: int = 0
 
     # Camera static overlay when switching cameras
     static_remaining: int = 0
