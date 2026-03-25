@@ -213,6 +213,8 @@ class MLPolicyState:
     # tras un aviso (10sec.wav). Esto permite que el modo ML use esa mecánica
     # independientemente de la noche actual.
     bonnie_rush_ticks: int = 0
+    # Night 3 ML helper: elapsed ticks since Bonnie was last at the door (room 8).
+    bonnie_no_door_ticks: int = 0
 
     # Cooldown in Java ticks (limits how often ML can force a nudge)
     nudge_cooldown: int = 0
@@ -227,6 +229,7 @@ class MLPolicyState:
         self.pending = None
         self.nudge_cooldown = 0
         self.bonnie_rush_ticks = 0
+        self.bonnie_no_door_ticks = 0
         # Per-run camera edge tracking only (do not clear aggregated stats)
         self.last_camera_location = ""
 

@@ -362,13 +362,32 @@ def update_ml_ai(state: GameState, anims: Animatronics, *, assets_play) -> None:
 
     _ml_ensure_priors(state)
 
+    # Night 3 rule: if Bonnie hasn't reached the door for 45s, force the next
+    # scheduled rush to go to door once.
+    if state.flags.noche3:
+        if anims.bonnie.in_room == 8:
+            state.ml.bonnie_no_door_ticks = 0
+        else:
+            state.ml.bonnie_no_door_ticks += 1
+
     # Ejecutar la mecánica especial diferida de Bonnie (estilo Noche 3).
     # Se procesa aunque haya cooldown, porque la acción fue "programada" antes.
     if state.ml.bonnie_rush_ticks > 0:
         state.ml.bonnie_rush_ticks -= 1
         if state.ml.bonnie_rush_ticks <= 0:
-            # Salto a puerta/ataque según puerta izquierda.
-            anims.bonnie.tick1(office=state.office)
+            if state.flags.noche3:
+                # Night 3 ML behavior:
+                # - Normally, choose a random non-door room.
+                # - If 45s passed without touching door, force a direct door move.
+                if state.ml.bonnie_no_door_ticks >= 4500:
+                    anims.bonnie.tick1(office=state.office)
+                    state.ml.bonnie_no_door_ticks = 0
+                else:
+                    anims.bonnie.in_room = 1 + int(random.random() * 7)
+                    anims.bonnie.player_death = False
+            else:
+                # Salto a puerta/ataque según puerta izquierda.
+                anims.bonnie.tick1(office=state.office)
             state.ml.bonnie_rush_ticks = 0
 
     # Cooldown decrement
@@ -2126,7 +2145,17 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
         if state.timers.bonnie_tick >= 1000:
             view_before = camera_view_key()
             before = anims.bonnie.in_room
-            anims.bonnie.tick1(office=state.office)
+            if state.flags.ml_ai:
+                # With ML active in Night 3, Bonnie should roam randomly instead of
+                # rushing door every cycle; force door only after 45s without touching it.
+                if state.ml.bonnie_no_door_ticks >= 4500:
+                    anims.bonnie.tick1(office=state.office)
+                    state.ml.bonnie_no_door_ticks = 0
+                else:
+                    anims.bonnie.in_room = 1 + int(random.random() * 7)
+                    anims.bonnie.player_death = False
+            else:
+                anims.bonnie.tick1(office=state.office)
             moved_bon = moved_bon or (anims.bonnie.in_room != before)
             if anims.bonnie.in_room != before and camera_view_key() != view_before:
                 trigger_camera_blackout(ticks=6)
