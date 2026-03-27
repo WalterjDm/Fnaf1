@@ -96,6 +96,170 @@ class GameFlags:
     # Post-death screen
     lose_screen: bool = False
 
+    # Advanced AI (adaptive difficulty)
+    advanced_ai: bool = False
+
+    # ML policy (online bandit) for animatronic pressure
+    ml_ai: bool = False
+
+
+@dataclass(slots=True)
+class AdvancedAIState:
+    """Online player telemetry + lightweight adaptive difficulty state.
+
+    Keeps learning across runs in the same process; learned offsets can be saved
+    via `progress.json`.
+    """
+
+    # Per-run telemetry
+    ticks_in_run: int = 0
+    last_power_remaining: float = 100.0
+
+    ema_monitor_up: float = 0.0
+    ema_left_door_closed: float = 0.0
+    ema_right_door_closed: float = 0.0
+    ema_left_light_on: float = 0.0
+    ema_right_light_on: float = 0.0
+    ema_power_drain_per_tick: float = 0.0
+    ema_camera_switch_rate: float = 0.0
+
+    # Camera usage
+    camera_ticks: dict[str, int] = field(default_factory=dict)
+    total_camera_ticks: int = 0
+    last_camera_location: str = "Show Stage"
+
+    # Persistent learning (kept across nights/runs)
+    learned_offset_common: float = 0.0  # Bonnie/Chicka/Freddy (higher => harder)
+    learned_offset_foxy: float = 0.0  # Foxy is inverted in this port (lower ia => harder)
+
+    # Learning cadence
+    ticks_since_learn: int = 0
+
+    # Last computed difficulty signal (-1..+1). Positive => player doing well.
+    last_difficulty_signal: float = 0.0
+
+    # Movement nudge cooldown (Java ticks, 10ms each). Limits how often Advanced AI can
+    # "push" animatronics outside their normal pacing.
+    move_nudge_cooldown: int = 0
+
+    # Confusion SFX (used by Advanced AI)
+    confuse_sfx_cooldown: int = 0
+
+    def reset_run(self, *, initial_power_remaining: float = 100.0, camera_location: str = "Show Stage") -> None:
+        self.ticks_in_run = 0
+        self.last_power_remaining = float(initial_power_remaining)
+        self.ema_monitor_up = 0.0
+        self.ema_left_door_closed = 0.0
+        self.ema_right_door_closed = 0.0
+        self.ema_left_light_on = 0.0
+        self.ema_right_light_on = 0.0
+        self.ema_power_drain_per_tick = 0.0
+        self.ema_camera_switch_rate = 0.0
+        self.camera_ticks.clear()
+        self.total_camera_ticks = 0
+        self.last_camera_location = camera_location
+        self.ticks_since_learn = 0
+        self.last_difficulty_signal = 0.0
+        self.move_nudge_cooldown = 0
+        self.confuse_sfx_cooldown = 0
+
+
+@dataclass(slots=True)
+class MLPolicyState:
+    """Online learning policy state (contextual bandit-lite).
+
+    Learns across runs via persisted Beta(alpha,beta) parameters per context bucket
+    and animatronic action label.
+    """
+
+    # Per-run telemetry (kept independent from AdvancedAIState)
+    ticks_in_run: int = 0
+    last_power_remaining: float = 100.0
+
+    ema_monitor_up: float = 0.0
+    ema_left_door_closed: float = 0.0
+    ema_right_door_closed: float = 0.0
+
+    # Thompson-sampling parameters: bucket -> action -> [alpha, beta]
+    bandit: dict[str, dict[str, list[float]]] = field(default_factory=dict)
+
+    # --- Persisted player telemetry (helps ML understand the user) ---
+    # Aggregated stats
+    total_ticks: int = 0
+    camera_ticks: dict[str, int] = field(default_factory=dict)
+    total_camera_ticks: int = 0
+    camera_switches: int = 0
+    last_camera_location: str = ""
+
+    left_door_closed_ticks: int = 0
+    right_door_closed_ticks: int = 0
+    left_light_on_ticks: int = 0
+    right_light_on_ticks: int = 0
+
+    left_door_toggles: int = 0
+    right_door_toggles: int = 0
+    left_light_toggles: int = 0
+    right_light_toggles: int = 0
+
+    # Circular event log (bounded)
+    event_log: list[dict] = field(default_factory=list)
+    event_seq: int = 0
+    run_id: int = 0
+
+    # Pending outcome attribution for the last nudge
+    pending: dict | None = None
+
+    # Mecánica especial (estilo Noche 3): Bonnie puede "cargar" un salto a puerta
+    # tras un aviso (10sec.wav). Esto permite que el modo ML use esa mecánica
+    # independientemente de la noche actual.
+    bonnie_rush_ticks: int = 0
+    # Night 3 ML helper: elapsed ticks since Bonnie was last at the door (room 8).
+    bonnie_no_door_ticks: int = 0
+
+    # Cooldown in Java ticks (limits how often ML can force a nudge)
+    nudge_cooldown: int = 0
+
+    def reset_run(self, *, initial_power_remaining: float = 100.0) -> None:
+        self.run_id += 1
+        self.ticks_in_run = 0
+        self.last_power_remaining = float(initial_power_remaining)
+        self.ema_monitor_up = 0.0
+        self.ema_left_door_closed = 0.0
+        self.ema_right_door_closed = 0.0
+        self.pending = None
+        self.nudge_cooldown = 0
+        self.bonnie_rush_ticks = 0
+        self.bonnie_no_door_ticks = 0
+        # Per-run camera edge tracking only (do not clear aggregated stats)
+        self.last_camera_location = ""
+
+    def log_event(self, event_type: str, **payload) -> None:
+        """Append an event to a capped circular log.
+
+        Stored in progress.json when ML is enabled.
+        """
+
+        if not isinstance(event_type, str) or not event_type:
+            return
+
+        self.event_seq += 1
+        e = {
+            "id": int(self.event_seq),
+            "run": int(self.run_id),
+            "t": int(self.ticks_in_run),
+            "type": event_type,
+        }
+        for k, v in payload.items():
+            if isinstance(k, str) and k:
+                e[k] = v
+
+        self.event_log.append(e)
+
+        # Keep only the last N events (avoid unbounded growth)
+        max_events = 800
+        if len(self.event_log) > max_events:
+            del self.event_log[: len(self.event_log) - max_events]
+
 
 @dataclass(slots=True)
 class Timers:
@@ -136,11 +300,27 @@ class Timers:
     # Foxy run sequence (simplified)
     foxy_time: bool = False
     foxy_time_timer: int = 0
+    # After checking Pirate Cove, Foxy movement is frozen for 5 seconds (500 Java ticks).
+    foxy_watch_freeze: int = 0
+
+    # Night 4 hybrid behavior state:
+    # - scheduled Bonnie rush (Noche 3 style warning + delayed door pressure)
+    # - watchdog to force pressure if Bonnie has not reached door recently
+    night4_bonnie_rush_ticks: int = 0
+    night4_bonnie_no_door_ticks: int = 0
+    night4_hybrid_cooldown: int = 0
+    # Freddy sabotage (Night 4): laugh can toggle a door with short cooldown.
+    night4_freddy_door_hack_cooldown: int = 0
+    # Chicka recovery (Night 4): avoid staying hidden in room 0 for too long.
+    night4_chicka_missing_ticks: int = 0
 
     # Camera static overlay when switching cameras
     static_remaining: int = 0
     static_frame: int = 1
     static_tick: int = 0
+
+    # Brief blackout when camera image changes (anim movement)
+    camera_blackout_remaining: int = 0
 
     # Camera interference (subtle static while the monitor is up)
     camera_interference_frame: int = 1  # 1..8
@@ -203,3 +383,5 @@ class GameState:
     timers: Timers = field(default_factory=Timers)
     office: OfficeState = field(default_factory=OfficeState)
     input: InputState = field(default_factory=InputState)
+    ai: AdvancedAIState = field(default_factory=AdvancedAIState)
+    ml: MLPolicyState = field(default_factory=MLPolicyState)

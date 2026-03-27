@@ -14,6 +14,16 @@ class BonnieState:
 
     def tick2(self, *, office: OfficeState, chicka_in_room: int, freddy_in_room: int) -> None:
         # Port of `Bonnie.tick2()` (Java)
+        # Safety: if Bonnie ended up in the kill/outside state but death did not resolve,
+        # force him back into regular rooms so he cannot stay stuck forever.
+        if self.in_room >= 9:
+            if office.monitor_up and office.door1open:
+                self.player_death = True
+            else:
+                self.in_room = 1 + int(random.random() * 7)
+                self.player_death = False
+            return
+
         if self.in_room == 8 and office.door1open and office.monitor_up:
             self.in_room = 9
             self.player_death = True
@@ -96,7 +106,7 @@ class ChickaState:
 
         if self.in_room == 8 and office.door2open:
             self.in_room = 9
-            office.power_remaining -= 10
+            office.power_remaining -= 10 * 0.55
             self.player_death = False
             return
 
@@ -133,6 +143,13 @@ class ChickaState:
             self.player_death = True
             return True
 
+        # Si la puerta derecha está cerrada, Chicka debe "irse" de la puerta
+        # (en el juego original no se queda pegada eternamente en la puerta).
+        if self.in_room == 8 and (not office.door2open):
+            self.in_room = 1 + int(random.random() * 7)
+            self.player_death = False
+            return True
+
         rand2 = 1 + int(random.random() * 20)
         moved = False
 
@@ -143,7 +160,7 @@ class ChickaState:
                 if self.in_room + 1 > 8:
                     return False
                 self.in_room = self.in_room + 1
-                office.power_remaining -= 1
+                office.power_remaining -= 1 * 0.55
                 return True
             return False
 
@@ -153,14 +170,14 @@ class ChickaState:
             if self.in_room + 1 > 8:
                 return False
             self.in_room = self.in_room + 1
-            office.power_remaining -= 1
+            office.power_remaining -= 1 * 0.55
             return True
 
         if rand2 == self.in_room:
             if bonnie_in_room == self.in_room + 1 or freddy_in_room == self.in_room + 1:
                 return False
             self.in_room = self.in_room - 1
-            office.power_remaining -= 1
+            office.power_remaining -= 1 * 0.55
             return True
 
         return moved
