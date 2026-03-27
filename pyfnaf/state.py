@@ -303,6 +303,17 @@ class Timers:
     # After checking Pirate Cove, Foxy movement is frozen for 5 seconds (500 Java ticks).
     foxy_watch_freeze: int = 0
 
+    # Night 4 hybrid behavior state:
+    # - scheduled Bonnie rush (Noche 3 style warning + delayed door pressure)
+    # - watchdog to force pressure if Bonnie has not reached door recently
+    night4_bonnie_rush_ticks: int = 0
+    night4_bonnie_no_door_ticks: int = 0
+    night4_hybrid_cooldown: int = 0
+    # Freddy sabotage (Night 4): laugh can toggle a door with short cooldown.
+    night4_freddy_door_hack_cooldown: int = 0
+    # Chicka recovery (Night 4): avoid staying hidden in room 0 for too long.
+    night4_chicka_missing_ticks: int = 0
+
     # Camera static overlay when switching cameras
     static_remaining: int = 0
     static_frame: int = 1

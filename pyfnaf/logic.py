@@ -310,6 +310,66 @@ def _ml_door_bonus(action: str, anims: Animatronics) -> float:
     return 0.0
 
 
+def _ml_choose_bonnie_room_n3(state: GameState, anims: Animatronics) -> int:
+    """Pick Bonnie's next room in Night 3 with simple coordination strategy.
+
+    Goals:
+    - Avoid purely linear/random movement.
+    - Sync pressure timing with Chicka when possible.
+    - Adapt to door/camera defense patterns.
+    """
+
+    chi = int(max(0, min(8, anims.chicka.in_room)))
+    bon = int(max(0, min(8, anims.bonnie.in_room)))
+    left_open = bool(state.office.door1open)
+    right_open = bool(state.office.door2open)
+
+    watch_west = bool(state.office.monitor_up) and state.flags.camera_location in {
+        "West Hall A",
+        "West Hall B",
+        "Supply Closet",
+        "Backstage",
+    }
+
+    # Base synchronization: mirror Chicka distance to door.
+    desired = max(1, min(7, chi if chi > 0 else 3))
+
+    # If right side is already close, push Bonnie closer to create pincer pressure.
+    if chi >= 6 and right_open and left_open:
+        desired = max(desired, 6)
+
+    # If left door is closed and Bonnie is already near door, prefer resetting to mid rooms.
+    if (not left_open) and bon >= 7:
+        desired = 4
+
+    # Build weighted candidates around desired room plus tactical tweaks.
+    rooms = [1, 2, 3, 4, 5, 6, 7]
+    weights: list[float] = []
+    for r in rooms:
+        w = 1.0
+        w += max(0, 3 - abs(r - desired)) * 1.2
+
+        if left_open:
+            if r in (6, 7):
+                w += 0.8
+        else:
+            if r in (3, 4, 5):
+                w += 0.9
+
+        if chi >= 6 and r in (6, 7):
+            w += 0.8
+        if chi <= 3 and r in (2, 3, 4):
+            w += 0.6
+
+        # If player watches west cameras, be less obvious near left door.
+        if watch_west and r in (6, 7):
+            w *= 0.45
+
+        weights.append(max(0.05, w))
+
+    return int(random.choices(rooms, weights=weights, k=1)[0])
+
+
 def _ml_resolve_pending(state: GameState, *, reward: float) -> None:
     """Actualiza el bandit con recompensa fraccional (0..1).
 
@@ -377,13 +437,13 @@ def update_ml_ai(state: GameState, anims: Animatronics, *, assets_play) -> None:
         if state.ml.bonnie_rush_ticks <= 0:
             if state.flags.noche3:
                 # Night 3 ML behavior:
-                # - Normally, choose a random non-door room.
+                # - Normally, choose a strategic non-door room.
                 # - If 45s passed without touching door, force a direct door move.
                 if state.ml.bonnie_no_door_ticks >= 4500:
                     anims.bonnie.tick1(office=state.office)
                     state.ml.bonnie_no_door_ticks = 0
                 else:
-                    anims.bonnie.in_room = 1 + int(random.random() * 7)
+                    anims.bonnie.in_room = _ml_choose_bonnie_room_n3(state, anims)
                     anims.bonnie.player_death = False
             else:
                 # Salto a puerta/ataque según puerta izquierda.
@@ -1987,12 +2047,315 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
         anims.freddy.ia = fre
         anims.foxy.ia = fox
 
+    def _night4_grant_block_bonus() -> None:
+        """Compensate hard-force blocking in Night 4 with +3% battery.
+
+        Applies only on confirmed blocked events to keep the hardest night fair.
+        """
+
+        if not state.flags.noche4:
+            return
+        state.office.power_remaining = min(100.0, float(state.office.power_remaining) + 3.0)
+
+    def _night4_freddy_door_sabotage() -> bool:
+        """Freddy laugh effect (Night 4): toggle one office door.
+
+        Target selection is biased toward closed doors so the AI tends to disrupt
+        the player's active defense.
+        """
+
+        if not state.flags.noche4:
+            return False
+        if state.timers.night4_freddy_door_hack_cooldown > 0:
+            return False
+
+        left_threat = bool(anims.bonnie.in_room == 8) or bool(state.timers.foxy_time)
+        right_threat = bool(anims.chicka.in_room == 8) or bool(anims.freddy.in_room >= 4)
+
+        # If a side has an animatronic pressuring the door and it is closed,
+        # Freddy prioritizes opening that exact door.
+        if left_threat and (not state.office.door1open):
+            state.office.door1open = True
+            state.timers.left_door_frame = 13
+            state.timers.left_door_tick = 0
+            assets_play("Door.wav")
+            state.timers.night4_freddy_door_hack_cooldown = random.randint(220, 520)
+            return True
+
+        if right_threat and (not state.office.door2open):
+            state.office.door2open = True
+            state.timers.right_door_frame = 13
+            state.timers.right_door_tick = 0
+            assets_play("Door.wav")
+            state.timers.night4_freddy_door_hack_cooldown = random.randint(220, 520)
+            return True
+
+        left_w = 4.6 if (not state.office.door1open) else 1.0
+        right_w = 4.6 if (not state.office.door2open) else 1.0
+        target = random.choices(["left", "right"], weights=[left_w, right_w], k=1)[0]
+
+        if target == "left":
+            state.office.door1open = not state.office.door1open
+            state.timers.left_door_frame = 1 if (not state.office.door1open) else 13
+            state.timers.left_door_tick = 0
+        else:
+            state.office.door2open = not state.office.door2open
+            state.timers.right_door_frame = 1 if (not state.office.door2open) else 13
+            state.timers.right_door_tick = 0
+
+        assets_play("Door.wav")
+        state.timers.night4_freddy_door_hack_cooldown = random.randint(220, 520)
+        return True
+
+    def _night4_bonnie_sync_room() -> int:
+        # Reuse the strategic Night 3 routing so Night 4 can inherit that behavior.
+        return _ml_choose_bonnie_room_n3(state, anims)
+
+    def _night4_apply_hybrid_effects() -> None:
+        """Night 4 hybrid mode: mix inherited effects from previous nights.
+
+        This keeps Noche 4 dynamic by occasionally applying one extra strategic
+        effect (with cooldown) chosen across all animatronics.
+        """
+
+        nonlocal moved_bon, moved_chi, moved_fre, moved_fox
+
+        # If Chicka stays hidden at Show Stage for too long in Night 4,
+        # respawn her into active rooms so she remains part of the pressure loop.
+        if anims.chicka.in_room == 0:
+            state.timers.night4_chicka_missing_ticks += 1
+            if state.timers.night4_chicka_missing_ticks >= 1200:
+                view_before = camera_view_key()
+                before = anims.chicka.in_room
+                anims.chicka.in_room = random.randint(3, 7)
+                anims.chicka.player_death = False
+                moved_chi = moved_chi or (anims.chicka.in_room != before)
+                state.timers.night4_chicka_missing_ticks = 0
+                if anims.chicka.in_room != before and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=6)
+        else:
+            state.timers.night4_chicka_missing_ticks = 0
+
+        # Handle delayed Bonnie rush (Noche 3 style warning -> delayed door pressure).
+        if state.timers.night4_bonnie_rush_ticks > 0:
+            state.timers.night4_bonnie_rush_ticks -= 1
+            if state.timers.night4_bonnie_rush_ticks <= 0:
+                view_before = camera_view_key()
+                before = anims.bonnie.in_room
+                was_blocked = (before == 8) and (not state.office.door1open)
+                anims.bonnie.tick1(office=state.office)
+                moved_bon = moved_bon or (anims.bonnie.in_room != before)
+                if was_blocked and anims.bonnie.in_room != 9:
+                    _night4_grant_block_bonus()
+                if anims.bonnie.in_room != before and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=8)
+
+        # Watchdog: if Bonnie has not touched door for too long, next hybrid window
+        # forces direct pressure so Night 4 does not become too passive.
+        if anims.bonnie.in_room == 8:
+            state.timers.night4_bonnie_no_door_ticks = 0
+        else:
+            state.timers.night4_bonnie_no_door_ticks += 1
+
+        if state.timers.night4_hybrid_cooldown > 0:
+            state.timers.night4_hybrid_cooldown -= 1
+            return
+
+        progress = 0.0
+        if state.timers.game_timer > 0:
+            progress = max(0.0, min(1.0, state.timers.game_timer / 360000.0))
+
+        # One inherited effect every ~3.5s to ~9.5s depending on progress.
+        lo = int(350 + (1.0 - progress) * 250)
+        hi = int(700 + (1.0 - progress) * 250)
+        state.timers.night4_hybrid_cooldown = random.randint(max(200, lo), max(260, hi))
+
+        def use_bonnie() -> bool:
+            nonlocal moved_bon
+            view_before = camera_view_key()
+            action = random.choices(
+                ["tp_warn", "sync", "rush_now", "retreat"],
+                weights=[3.2, 3.0, 2.3, 1.5],
+                k=1,
+            )[0]
+
+            # Forced pressure fallback: after 45s without door, Bonnie must go direct.
+            if state.timers.night4_bonnie_no_door_ticks >= 4500:
+                action = "rush_now"
+
+            if action == "tp_warn":
+                if state.timers.night4_bonnie_rush_ticks <= 0 and anims.bonnie.in_room != 8:
+                    assets_play("10sec.wav")
+                    state.timers.night4_bonnie_rush_ticks = random.randint(700, 1100)
+                    return True
+                return False
+
+            if action == "sync":
+                before = anims.bonnie.in_room
+                anims.bonnie.in_room = _night4_bonnie_sync_room()
+                anims.bonnie.player_death = False
+                moved = anims.bonnie.in_room != before
+                moved_bon = moved_bon or moved
+                if moved and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=7)
+                return moved
+
+            if action == "rush_now":
+                before = anims.bonnie.in_room
+                was_blocked = (before == 8) and (not state.office.door1open)
+                anims.bonnie.tick1(office=state.office)
+                moved = anims.bonnie.in_room != before
+                moved_bon = moved_bon or moved
+                if was_blocked and anims.bonnie.in_room != 9:
+                    _night4_grant_block_bonus()
+                if moved:
+                    state.timers.night4_bonnie_no_door_ticks = 0
+                if moved and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=8)
+                return moved
+
+            # retreat
+            if anims.bonnie.in_room == 8 and (not state.office.door1open):
+                before = anims.bonnie.in_room
+                anims.bonnie.in_room = 4
+                anims.bonnie.player_death = False
+                moved = anims.bonnie.in_room != before
+                moved_bon = moved_bon or moved
+                if moved:
+                    _night4_grant_block_bonus()
+                if moved and camera_view_key() != view_before:
+                    trigger_camera_blackout(ticks=6)
+                return moved
+            return False
+
+        def use_chicka() -> bool:
+            nonlocal moved_chi
+            view_before = camera_view_key()
+            action = random.choices(
+                ["tick", "tick2", "drain", "retreat"],
+                weights=[2.0, 3.0, 2.3, 1.4],
+                k=1,
+            )[0]
+            before = anims.chicka.in_room
+            was_blocked = (before == 8) and (not state.office.door2open)
+
+            if action == "tick":
+                anims.chicka.tick(
+                    office=state.office,
+                    bonnie_in_room=anims.bonnie.in_room,
+                    freddy_in_room=anims.freddy.in_room,
+                )
+            elif action == "tick2":
+                anims.chicka.tick2(
+                    office=state.office,
+                    bonnie_in_room=anims.bonnie.in_room,
+                    freddy_in_room=anims.freddy.in_room,
+                )
+            elif action == "drain":
+                moved_local = anims.chicka.tick1(
+                    office=state.office,
+                    bonnie_in_room=anims.bonnie.in_room,
+                    freddy_in_room=anims.freddy.in_room,
+                )
+                if moved_local:
+                    assets_play("nose.wav")
+            else:
+                if anims.chicka.in_room == 8 and (not state.office.door2open):
+                    anims.chicka.in_room = 1 + int(random.random() * 7)
+                    anims.chicka.player_death = False
+
+            moved = anims.chicka.in_room != before
+            moved_chi = moved_chi or moved
+            if was_blocked and anims.chicka.in_room != 9:
+                _night4_grant_block_bonus()
+            if moved and camera_view_key() != view_before:
+                trigger_camera_blackout(ticks=6)
+            return moved
+
+        def use_freddy() -> bool:
+            nonlocal moved_fre
+            before = anims.freddy.in_room
+            action = random.choices(["tick", "retreat"], weights=[4.5, 1.0], k=1)[0]
+            was_blocked = (before == 4) and (not state.office.door2open)
+            if action == "tick":
+                anims.freddy.tick(
+                    office=state.office,
+                    chicka_in_room=anims.chicka.in_room,
+                    bonnie_in_room=anims.bonnie.in_room,
+                )
+            elif anims.freddy.in_room == 4 and (not state.office.door2open):
+                anims.freddy.in_room = 3
+                anims.freddy.player_death = False
+
+            moved = anims.freddy.in_room != before
+            moved_fre = moved_fre or moved
+            if was_blocked and anims.freddy.in_room == 3:
+                _night4_grant_block_bonus()
+            if moved:
+                assets_play("laught.wav")
+                _night4_freddy_door_sabotage()
+            elif random.random() < 0.30:
+                if _night4_freddy_door_sabotage():
+                    assets_play("laught.wav")
+            return moved
+
+        def use_foxy() -> bool:
+            nonlocal moved_fox
+            if state.timers.foxy_watch_freeze > 0:
+                return False
+            before_stage = anims.foxy.stage
+            advanced = anims.foxy.tick1(office=state.office, camera_location=state.flags.camera_location)
+            moved = anims.foxy.stage != before_stage
+            moved_fox_local = moved or advanced
+            moved_fox = moved_fox or moved_fox_local
+            if moved_fox_local:
+                assets_play("tatan.wav")
+            return moved_fox_local
+
+        # Weighted pick by tactical context.
+        weights = {
+            "bonnie": 2.9,
+            "chicka": 2.6,
+            "freddy": 3.9,
+            "foxy": 1.8,
+        }
+
+        if state.office.door1open and (not state.office.door2open):
+            weights["bonnie"] += 0.9
+        if state.office.door2open and (not state.office.door1open):
+            weights["chicka"] += 0.9
+        if state.office.monitor_up and state.flags.camera_location != "Pirate Cove":
+            weights["foxy"] += 0.7
+        if state.timers.night4_bonnie_no_door_ticks >= 4500:
+            weights["bonnie"] += 2.0
+
+        labels = ["bonnie", "chicka", "freddy", "foxy"]
+        order = random.choices(labels, weights=[weights[l] for l in labels], k=1)
+        order += [l for l in labels if l != order[0]]
+
+        for label in order:
+            ok = False
+            if label == "bonnie":
+                ok = use_bonnie()
+            elif label == "chicka":
+                ok = use_chicka()
+            elif label == "freddy":
+                ok = use_freddy()
+            else:
+                ok = use_foxy()
+
+            if ok:
+                return
+
     # If Pirate Cove is currently being watched, refresh a 5s freeze timer.
     # This makes Foxy delay his movement and resets the timer every time the player checks.
     if state.office.monitor_up and state.flags.camera_location == "Pirate Cove":
         state.timers.foxy_watch_freeze = 500
     elif state.timers.foxy_watch_freeze > 0:
         state.timers.foxy_watch_freeze -= 1
+
+    if state.timers.night4_freddy_door_hack_cooldown > 0:
+        state.timers.night4_freddy_door_hack_cooldown -= 1
 
     # Evento de "Foxy run" en cámara (Noche 2/Noche 4): solo iniciar cuando Foxy
     # realmente está listo (stage 3). Una vez iniciado, la secuencia continúa determinísticamente.
@@ -2052,6 +2415,7 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
                     state.office.power_remaining -= 6 * 0.55
                     if state.office.power_remaining < 0:
                         state.office.power_remaining = 0
+                    _night4_grant_block_bonus()
                 # After hitting the closed door, Foxy returns to his cove.
                 anims.foxy.stage = 1
                 state.timers.foxy_time = False
@@ -2146,13 +2510,13 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
             view_before = camera_view_key()
             before = anims.bonnie.in_room
             if state.flags.ml_ai:
-                # With ML active in Night 3, Bonnie should roam randomly instead of
+                # With ML active in Night 3, Bonnie should roam strategically instead of
                 # rushing door every cycle; force door only after 45s without touching it.
                 if state.ml.bonnie_no_door_ticks >= 4500:
                     anims.bonnie.tick1(office=state.office)
                     state.ml.bonnie_no_door_ticks = 0
                 else:
-                    anims.bonnie.in_room = 1 + int(random.random() * 7)
+                    anims.bonnie.in_room = _ml_choose_bonnie_room_n3(state, anims)
                     anims.bonnie.player_death = False
             else:
                 anims.bonnie.tick1(office=state.office)
@@ -2186,8 +2550,11 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
             state.timers.bonnie_tick = 0
             view_before = camera_view_key()
             before = anims.bonnie.in_room
+            was_blocked = (before == 8) and (not state.office.door1open)
             anims.bonnie.tick2(office=state.office, chicka_in_room=anims.chicka.in_room, freddy_in_room=anims.freddy.in_room)
             moved_bon = moved_bon or (anims.bonnie.in_room != before)
+            if was_blocked and anims.bonnie.in_room != 9:
+                _night4_grant_block_bonus()
             if anims.bonnie.in_room != before and camera_view_key() != view_before:
                 trigger_camera_blackout(ticks=6)
 
@@ -2196,20 +2563,31 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
             state.timers.chicka_tick = 0
             view_before = camera_view_key()
             before = anims.chicka.in_room
+            was_blocked = (before == 8) and (not state.office.door2open)
             anims.chicka.tick2(office=state.office, bonnie_in_room=anims.bonnie.in_room, freddy_in_room=anims.freddy.in_room)
             moved_chi = moved_chi or (anims.chicka.in_room != before)
+            if was_blocked and anims.chicka.in_room != 9:
+                _night4_grant_block_bonus()
             if anims.chicka.in_room != before and camera_view_key() != view_before:
                 trigger_camera_blackout(ticks=6)
 
-        freddy_threshold = max(1, difficulty - 200)
+        # Night 4 buff: Freddy becomes the most frequent direct pressure source.
+        freddy_threshold = max(1, difficulty - 320)
         state.timers.freddy_tick += 1
         if state.timers.freddy_tick >= freddy_threshold:
             state.timers.freddy_tick = 0
             before = anims.freddy.in_room
+            was_blocked = (before == 4) and (not state.office.door2open)
             anims.freddy.tick(office=state.office, chicka_in_room=anims.chicka.in_room, bonnie_in_room=anims.bonnie.in_room)
             moved_fre = moved_fre or (anims.freddy.in_room != before)
+            if was_blocked and anims.freddy.in_room == 3:
+                _night4_grant_block_bonus()
             if anims.freddy.in_room != before:
                 assets_play("laught.wav")
+                _night4_freddy_door_sabotage()
+            elif random.random() < 0.28:
+                if _night4_freddy_door_sabotage():
+                    assets_play("laught.wav")
 
         state.timers.foxy_tick += 1
         if state.timers.foxy_tick >= difficulty:
@@ -2223,6 +2601,9 @@ def update_animatronics(state: GameState, anims: Animatronics, *, assets_play) -
                 moved_fox = moved_fox or (anims.foxy.stage != before_stage)
                 if anims.foxy.stage != before_stage and camera_view_key() != view_before:
                     trigger_camera_blackout(ticks=6)
+
+        # Hybrid Noche 4 behavior: randomly apply inherited effects from prior nights.
+        _night4_apply_hybrid_effects()
 
         # If Bonnie is right at the left door on Night 4, briefly disrupt the cameras.
         if state.office.monitor_up and anims.bonnie.in_room == 8:
