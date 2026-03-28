@@ -12,12 +12,12 @@ class Renderer:
     def __init__(self, assets: AssetManager):
         self.assets = assets
 
-        # HUD font (used for numeric overlays like USE level and AI indicators)
+
         self._hud_font = pygame.font.Font(None, 26)
 
-        # Menu assets
+
         self.img_loading = assets.image("jump.jpg")
-        # Main menu background animation frames
+
         self.main_menu_frames = [
             assets.image("431.png"),
             assets.image("440.png"),
@@ -31,51 +31,10 @@ class Renderer:
         self.img_name = assets.image("si.PNG") if (assets.resources_dir / "si.PNG").exists() else assets.image("si.png")
         self.img_night = assets.image("Nights.png")
         self.img_newspaper = assets.image("539.png")
-        # Custom Night menu button (as in the Java main menu)
-        self.img_custom_night = assets.image("526.png")
 
-        # Custom Night (full-screen)
-        self.img_costomnight = assets.image("420.jpg")
-
-        # Custom Night overlays (numbers + night selectors)
-        self._custom_numbers = [
-            assets.image("zero.png", colorkey_black=True),
-            assets.image("uno.png", colorkey_black=True),
-            assets.image("dos.png", colorkey_black=True),
-            assets.image("tres.png", colorkey_black=True),
-            assets.image("cuatro.png", colorkey_black=True),
-            assets.image("cinco.png", colorkey_black=True),
-            assets.image("seis.png", colorkey_black=True),
-            assets.image("siete.png", colorkey_black=True),
-            assets.image("ocho.png", colorkey_black=True),
-            assets.image("nueve.png", colorkey_black=True),
-            assets.image("diez.png", colorkey_black=True),
-            assets.image("once.png", colorkey_black=True),
-            assets.image("doce.png", colorkey_black=True),
-            assets.image("trece.png", colorkey_black=True),
-            assets.image("catorce.png", colorkey_black=True),
-            assets.image("quince.png", colorkey_black=True),
-            assets.image("dieciseis.png", colorkey_black=True),
-            assets.image("diecisiete.png", colorkey_black=True),
-            assets.image("dieciocho.png", colorkey_black=True),
-            assets.image("diecinueve.png", colorkey_black=True),
-            assets.image("veinte.png", colorkey_black=True),
-        ]
-        self.img_custom_arrow = assets.image("flech1.png", colorkey_black=True)
-        self.img_nightone_small = assets.image("1st1.png", colorkey_black=True)
-        self.img_nighttwo_small = assets.image("2nd2.png", colorkey_black=True)
-        self.img_nightthree_small = assets.image("3rd3.png", colorkey_black=True)
-        self.img_nightfour_small = assets.image("4th4.png", colorkey_black=True)
-
-        self._night_small_by_num = {
-            1: self.img_nightone_small,
-            2: self.img_nighttwo_small,
-            3: self.img_nightthree_small,
-            4: self.img_nightfour_small,
-        }
         self.img_lose = assets.image("Lose.png")
 
-        # Clock / 6AM
+
         self.img_hour12 = assets.image("12am.png", colorkey_black=True)
         self.img_hour1 = assets.image("1am.png", colorkey_black=True)
         self.img_hour2 = assets.image("2am.png", colorkey_black=True)
@@ -85,7 +44,7 @@ class Renderer:
         self.img_hour6 = assets.image("6am.png", colorkey_black=True)
         self.img_am = assets.image("251.png", colorkey_black=True)
 
-        # HUD (ported from Window.java)
+
         self.img_use_label = assets.image("189.png", colorkey_black=True)
         self.img_use_1 = assets.image("212.png", colorkey_black=True)
         self.img_use_2 = assets.image("213.png", colorkey_black=True)
@@ -95,9 +54,9 @@ class Renderer:
         self.img_power_left = assets.image("207.png", colorkey_black=True)
         self.img_percent_sign = assets.image("208.png", colorkey_black=True)
 
-        # Power percentage sprites (step of 5)
+
         self.pct_100 = assets.image("onehundred.png", colorkey_black=True)
-        # Java variable is named ninetyfive but the file is ninetynine.png
+
         self.pct_95 = assets.image("ninetynine.png", colorkey_black=True)
         self.pct_90 = assets.image("ninety.png", colorkey_black=True)
         self.pct_85 = assets.image("eightyfive.png", colorkey_black=True)
@@ -119,16 +78,16 @@ class Renderer:
         self.pct_5 = assets.image("five.png", colorkey_black=True)
         self.pct_0 = assets.image("zero.png", colorkey_black=True)
 
-        # Win animation (win6-0000..0049)
+
         self.win_frames = [assets.image(f"win6-{i:04d}.jpg") for i in range(50)]
 
-        # Continue-night tiles
+
         self.img_night1 = assets.image("1st.png")
         self.img_night2 = assets.image("2nd.png")
         self.img_night3 = assets.image("3rd.png")
         self.img_night4 = assets.image("4th.png")
 
-        # Monitor transition (pantalla1..7)
+
         self.monitor_frames = [
             assets.image("132.png"),
             assets.image("133.png"),
@@ -139,7 +98,7 @@ class Renderer:
             assets.image("140.png"),
         ]
 
-        # Camera HUD (ported from Window.java)
+
         self.camera_bar = assets.image("420.png", colorkey_black=True)
         self.camera_minimap = assets.image("145.png", colorkey_black=True)
         self.blank = assets.image("blank.png")
@@ -155,7 +114,7 @@ class Renderer:
         self.cam_5 = assets.image("174.png", colorkey_black=True)
         self.cam_6 = assets.image("175.png", colorkey_black=True)
 
-        # Camera static overlay
+
         self.static_frames = [
             assets.image("12.png"),
             assets.image("13.png"),
@@ -167,32 +126,32 @@ class Renderer:
             assets.image("20.png"),
         ]
 
-        # Subtle interference while viewing cameras (keep switch-static fully opaque)
+
         self.static_frames_soft = [s.copy() for s in self.static_frames]
         for s in self.static_frames_soft:
             s.set_alpha(110)
 
-        # Office (mirrors Window.java)
+
         self.office_base = assets.image("39.png")
         self.office_left_light = assets.image("58.png")
         self.office_right_light = assets.image("127.png")
         self.office_bonnie = assets.image("225.png")
-        self.office_chicka = assets.image("227.png")
+        self.office_chica = assets.image("227.png")
 
-        # Fan overlay frames (small patch overlayed on the office background)
+
         self.fan_frames = [
             assets.image("57.png"),
             assets.image("59.png"),
             assets.image("60.png"),
         ]
 
-        # Office UI panels (drawn with black as transparent in Java)
+
         self.panel_left_none = assets.image("122.png", colorkey_black=True)
         self.panel_left_light = assets.image("125.png", colorkey_black=True)
         self.panel_right_none = assets.image("134.png", colorkey_black=True)
         self.panel_right_light = assets.image("131.png", colorkey_black=True)
 
-        # Door overlays (Java uses white transparency for frame 13)
+
         left_files = [
             "89.png", "91.png", "92.png", "93.png", "94.png", "95.png",
             "96.png", "97.png", "98.png", "99.png", "100.png", "101.png",
@@ -204,7 +163,7 @@ class Renderer:
             "118.png",
         ]
 
-        # Frames 1..12: black colorkey, frame 13: white colorkey.
+
         self.left_door_frames = [
             assets.image(f, colorkey_black=True) for f in left_files[:-1]
         ] + [assets.image(left_files[-1], colorkey=(255, 255, 255))]
@@ -212,12 +171,12 @@ class Renderer:
             assets.image(f, colorkey_black=True) for f in right_files[:-1]
         ] + [assets.image(right_files[-1], colorkey=(255, 255, 255))]
 
-        # Cameras
+
         self.stage = assets.image("19.png")
         self.showstage1 = assets.image("2.png")
         self.stage_none = assets.image("484.png")
         self.stage_no_bonnie = assets.image("68.png")
-        self.stage_no_chicka = assets.image("223.png")
+        self.stage_no_chica = assets.image("223.png")
         self.freddilook = assets.image("355.png")
         self.stage_sin_fred = assets.image("sinFred.png")
         self.overlay_showstage = assets.image("54.png", colorkey_black=True)
@@ -225,19 +184,19 @@ class Renderer:
         self.dining_none = assets.image("48.png")
         self.dining_bonnie_far = assets.image("90.png")
         self.dining_bonnie_close = assets.image("120.png")
-        self.dining_chicka_far = assets.image("215.png")
-        self.dining_chicka_close = assets.image("222.png")
+        self.dining_chica_far = assets.image("215.png")
+        self.dining_chica_close = assets.image("222.png")
         self.dining_freddy = assets.image("492.png")
         self.overlay_dining = assets.image("72.png", colorkey_black=True)
 
         self.east_a_none = assets.image("67.png")
-        self.east_a_chicka_far = assets.image("221.png")
-        self.east_a_chicka_close = assets.image("226.png")
+        self.east_a_chica_far = assets.image("221.png")
+        self.east_a_chica_close = assets.image("226.png")
         self.east_a_freddy = assets.image("487.png")
         self.overlay_east = assets.image("79.png", colorkey_black=True)
 
         self.east_b_none = assets.image("49.png")
-        self.east_b_chicka = assets.image("220.png")
+        self.east_b_chica = assets.image("220.png")
         self.east_b_freddy = assets.image("486.png")
         self.overlay_ehallcorner = assets.image("75.png", colorkey_black=True)
 
@@ -254,8 +213,8 @@ class Renderer:
 
         self.rest_none = assets.image("41.png")
         self.kitchen = assets.image("42.png")
-        self.rest_chicka_far = assets.image("217.png")
-        self.rest_chicka_close = assets.image("219.png")
+        self.rest_chica_far = assets.image("217.png")
+        self.rest_chica_close = assets.image("219.png")
         self.rest_freddy = assets.image("494.png")
         self.overlay_rest = assets.image("77.png", colorkey_black=True)
 
@@ -272,7 +231,7 @@ class Renderer:
         self.supply_bonnie = assets.image("190.png")
         self.overlay_supply = assets.image("50.png", colorkey_black=True)
 
-        # Foxy run-camera sequence (foxrun1..31)
+
         foxrun_files = [
             "244.png",
             "245.png",
@@ -308,12 +267,12 @@ class Renderer:
         ]
         self.foxrun_frames = [assets.image(f) for f in foxrun_files]
 
-        # Death/jumpscare sequences
+
         self.bonnie_death = [assets.image(f) for f in [
             "291.png", "293.png", "294.png", "295.png", "296.png", "297.png",
             "298.png", "299.png", "300.png", "301.png", "303.png",
         ]]
-        self.chicka_death = [assets.image(f) for f in [
+        self.chica_death = [assets.image(f) for f in [
             "65.png", "69.png", "216.png", "228.png", "229.png", "230.png",
             "231.png", "232.png", "233.png", "234.png", "235.png", "236.png",
             "237.png", "239.png", "279.png", "281.png",
@@ -342,10 +301,10 @@ class Renderer:
         ]
         self.powerout_frames = [assets.image(f) for f in powerout_files]
 
-        # Power-out pre-flicker images (Java: lightoff1/lightoff2)
+
         self.lightoff1 = assets.image("304.png")
         self.lightoff2 = assets.image("305.png")
-        # States that draw lightoff2 (copied from Window.java)
+
         self._lightoff2_states = {
             3, 6, 11, 12, 15, 17, 18, 20, 22, 23, 25, 26, 27, 28, 29, 30, 31
         }
@@ -373,23 +332,19 @@ class Renderer:
         self._draw_game(screen, state, anims)
 
     def _draw_menu(self, screen: pygame.Surface, state: GameState) -> None:
-        if state.menu.costom1:
-            self._draw_custom_night(screen, state)
-            return
-
         frame_idx = state.timers.menu_bg_frame % len(self.main_menu_frames)
         screen.blit(self.main_menu_frames[frame_idx], (0, 0))
-        # Title/logo above New Game (Java: fiveNightsLogo at 100,50)
+
         screen.blit(self.img_menu_title, (100, 50))
 
-        # New game button
+
         screen.blit(self.img_new, (100, 400))
 
         if state.menu.contu:
             screen.blit(self.img_night, (100, 450))
             screen.blit(self.img_continue, (100, 530))
             if state.menu.contu1:
-                # Night selection tiles (match Java positions)
+
                 screen.blit(self.img_night1, (360, 450))
                 if state.menu.noche2_unlocked:
                     screen.blit(self.img_night2, (570, 450))
@@ -397,49 +352,20 @@ class Renderer:
                     screen.blit(self.img_night3, (360, 500))
                 if state.menu.noche4_unlocked:
                     screen.blit(self.img_night4, (570, 500))
-                if state.menu.costom:
-                    screen.blit(self.img_custom_night, (100, 590))
 
-        # Arrow highlights (mirrors Window.paintComponent positions)
+
         if state.menu.arrow == 1:
-            # Center the arrow against the "New Game" row.
+
             screen.blit(self.img_arrow, (30, 409))
         elif state.menu.arrow == 2:
             screen.blit(self.img_arrow, (30, 455))
         elif state.menu.arrow == 3:
             screen.blit(self.img_arrow, (30, 535))
-        elif state.menu.arrow == 4:
-            screen.blit(self.img_arrow, (30, 591))
 
         screen.blit(self.img_name, (1050, 700))
 
         if state.flags.start_clicked:
             screen.blit(self.img_newspaper, (0, 0))
-
-    def _draw_custom_night(self, screen: pygame.Surface, state: GameState) -> None:
-        # Full-screen Custom Night UI (ported from Window.paintComponent)
-        screen.blit(self.img_costomnight, (0, 0))
-
-        def draw_num(value: int, pos: tuple[int, int]) -> None:
-            v = max(0, min(20, int(value)))
-            screen.blit(self._custom_numbers[v], pos)
-
-        # AI values (numfred/bon/chick/fox)
-        draw_num(state.menu.numfred, (198, 486))
-        draw_num(state.menu.numbon, (490, 486))
-        draw_num(state.menu.numchick, (776, 486))
-        draw_num(state.menu.numfox, (1055, 486))
-
-        # Arrows under each column
-        for x in (110, 394, 678, 957):
-            screen.blit(self.img_custom_arrow, (x, 525))
-
-        # Night selectors (1..4)
-        fallback = self.img_nightone_small
-        screen.blit(self._night_small_by_num.get(state.menu.nightnumfred, fallback), (145, 545))
-        screen.blit(self._night_small_by_num.get(state.menu.nightnumbon, fallback), (429, 545))
-        screen.blit(self._night_small_by_num.get(state.menu.nightnumchick, fallback), (713, 545))
-        screen.blit(self._night_small_by_num.get(state.menu.nightnumfox, fallback), (992, 545))
 
     def _draw_game(self, screen: pygame.Surface, state: GameState, anims: Animatronics) -> None:
         if state.flags.game_win:
@@ -450,7 +376,7 @@ class Renderer:
         if state.flags.power_out_flicker:
             s = state.timers.lightoff_state
             if s == 0:
-                # Java shows black before the first flicker frame.
+
                 return
             screen.blit(self.lightoff2 if s in self._lightoff2_states else self.lightoff1, (0, 0))
             return
@@ -464,16 +390,16 @@ class Renderer:
         else:
             self._draw_office(screen, state, anims)
 
-        # Monitor transition overlay (pantalla)
+
         if state.flags.monitor_transition and 1 <= state.timers.monitor_frame <= 7:
             screen.blit(self.monitor_frames[state.timers.monitor_frame - 1], (0, 0))
 
         self._draw_clock(screen, state)
 
-        # Bottom camera bar (Window.java draws this in-game at y=660)
+
         self._draw_camera_bar(screen)
 
-        # Minimal HUD: power
+
         self._draw_power(screen, state)
 
     def _draw_camera_bar(self, screen: pygame.Surface) -> None:
@@ -501,7 +427,7 @@ class Renderer:
         screen.blit(self.img_am, (1220, 31))
 
     def _draw_power(self, screen: pygame.Surface, state: GameState) -> None:
-        # Usage (left-bottom) - original bar images
+
         usage = int(state.office.usage)
         if usage == 1:
             screen.blit(self.img_use_1, (90, 672))
@@ -521,7 +447,7 @@ class Renderer:
         fg = (235, 235, 235)
         shadow = (0, 0, 0)
 
-        # Advanced AI indicators
+
         has_model = (abs(state.ai.learned_offset_common) > 1e-6) or (abs(state.ai.learned_offset_foxy) > 1e-6)
         if state.flags.advanced_ai:
             label = "AI+ ON"
@@ -536,12 +462,12 @@ class Renderer:
             screen.blit(s, (12, 622))
             screen.blit(t, (10, 620))
 
-        # Power percentage as numeric text (requested instead of number sprites)
+
         p = int(max(0.0, min(100.0, float(state.office.power_remaining))))
         power_text = str(p)
         txt = self._hud_font.render(power_text, True, fg)
         sh = self._hud_font.render(power_text, True, shadow)
-        # Right-align near the old sprite position.
+
         x = 210 - txt.get_width()
         screen.blit(sh, (x + 2, 648))
         screen.blit(txt, (x, 646))
@@ -549,7 +475,7 @@ class Renderer:
     def _draw_office(self, screen: pygame.Surface, state: GameState, anims: Animatronics) -> None:
         office_view = state.flags.office_view
 
-        # Background selection follows Window.paintComponent.
+
         if state.office.light1on and anims.bonnie.in_room == 8:
             bg = self.office_bonnie
             left_panel = self.panel_left_light
@@ -558,8 +484,8 @@ class Renderer:
             bg = self.office_left_light
             left_panel = self.panel_left_light
             right_panel = self.panel_right_none
-        elif state.office.light2on and anims.chicka.in_room == 8:
-            bg = self.office_chicka
+        elif state.office.light2on and anims.chica.in_room == 8:
+            bg = self.office_chica
             left_panel = self.panel_left_none
             right_panel = self.panel_right_light
         elif state.office.light2on:
@@ -573,14 +499,14 @@ class Renderer:
 
         screen.blit(bg, (office_view, 0))
 
-        # Fan overlay (auto-aligned against 39.png; coordinates are in office-image space)
+
         fan_idx = state.timers.fan_frame % 3
         screen.blit(self.fan_frames[fan_idx], (office_view + 780, 303))
 
         screen.blit(left_panel, (office_view, 250))
         screen.blit(right_panel, (office_view + 1490, 250))
 
-        # Doors are drawn relative to officeView in Java.
+
         lf = state.timers.left_door_frame
         if 1 <= lf <= 13:
             screen.blit(self.left_door_frames[lf - 1], (office_view + 80, 0))
@@ -590,7 +516,7 @@ class Renderer:
             screen.blit(self.right_door_frames[rf - 1], (office_view + 1270, 0))
 
     def _draw_cameras(self, screen: pygame.Surface, state: GameState, anims: Animatronics) -> None:
-        # Brief blackout during fast camera image transitions (anim movement).
+
         if state.timers.camera_blackout_remaining > 0:
             screen.fill((0, 0, 0))
             return
@@ -601,20 +527,20 @@ class Renderer:
         overlay: pygame.Surface | None = None
 
         if loc == "Show Stage":
-            if anims.bonnie.in_room != 0 and anims.chicka.in_room != 0 and anims.freddy.in_room != 0:
+            if anims.bonnie.in_room != 0 and anims.chica.in_room != 0 and anims.freddy.in_room != 0:
                 screen.blit(self.stage_none, (cam_x, 0))
-            elif anims.bonnie.in_room == 0 and anims.chicka.in_room == 0 and anims.freddy.in_room == 0:
+            elif anims.bonnie.in_room == 0 and anims.chica.in_room == 0 and anims.freddy.in_room == 0:
                 if state.flags.noche4:
                     screen.blit(self.showstage1, (cam_x, 0))
                 else:
                     screen.blit(self.stage, (cam_x, 0))
-            elif anims.bonnie.in_room != 0 and anims.chicka.in_room == 0 and anims.freddy.in_room == 0:
+            elif anims.bonnie.in_room != 0 and anims.chica.in_room == 0 and anims.freddy.in_room == 0:
                 screen.blit(self.stage_no_bonnie, (cam_x, 0))
-            elif anims.bonnie.in_room == 0 and anims.chicka.in_room != 0 and anims.freddy.in_room == 0:
-                screen.blit(self.stage_no_chicka, (cam_x, 0))
-            elif anims.bonnie.in_room != 0 and anims.chicka.in_room != 0 and anims.freddy.in_room == 0:
+            elif anims.bonnie.in_room == 0 and anims.chica.in_room != 0 and anims.freddy.in_room == 0:
+                screen.blit(self.stage_no_chica, (cam_x, 0))
+            elif anims.bonnie.in_room != 0 and anims.chica.in_room != 0 and anims.freddy.in_room == 0:
                 screen.blit(self.freddilook, (cam_x, 0))
-            elif anims.bonnie.in_room == 0 and anims.chicka.in_room == 0 and anims.freddy.in_room != 0:
+            elif anims.bonnie.in_room == 0 and anims.chica.in_room == 0 and anims.freddy.in_room != 0:
                 screen.blit(self.stage_sin_fred, (cam_x, 0))
             else:
                 screen.blit(self.stage, (cam_x, 0))
@@ -623,18 +549,18 @@ class Renderer:
         elif loc == "Dining Area":
             if (
                 anims.bonnie.in_room not in (1, 2)
-                and anims.chicka.in_room not in (1, 2)
+                and anims.chica.in_room not in (1, 2)
                 and anims.freddy.in_room != 1
             ):
                 screen.blit(self.dining_none, (cam_x, 0))
-            elif anims.bonnie.in_room == 1 and anims.chicka.in_room != 1 and anims.freddy.in_room != 1:
+            elif anims.bonnie.in_room == 1 and anims.chica.in_room != 1 and anims.freddy.in_room != 1:
                 screen.blit(self.dining_bonnie_far, (cam_x, 0))
-            elif anims.chicka.in_room == 1 and anims.bonnie.in_room != 1 and anims.freddy.in_room != 1:
-                screen.blit(self.dining_chicka_far, (cam_x, 0))
+            elif anims.chica.in_room == 1 and anims.bonnie.in_room != 1 and anims.freddy.in_room != 1:
+                screen.blit(self.dining_chica_far, (cam_x, 0))
             elif anims.bonnie.in_room == 2:
                 screen.blit(self.dining_bonnie_close, (cam_x, 0))
-            elif anims.chicka.in_room == 2:
-                screen.blit(self.dining_chicka_close, (cam_x, 0))
+            elif anims.chica.in_room == 2:
+                screen.blit(self.dining_chica_close, (cam_x, 0))
             elif anims.freddy.in_room == 1:
                 screen.blit(self.dining_freddy, (cam_x, 0))
             else:
@@ -642,20 +568,20 @@ class Renderer:
             overlay = self.overlay_dining
 
         elif loc == "East Hall A":
-            if anims.chicka.in_room == 5 and anims.freddy.in_room != 3 and anims.chicka.in_room != 6:
-                screen.blit(self.east_a_chicka_far, (cam_x, 0))
-            elif anims.chicka.in_room == 6 and anims.freddy.in_room != 3 and anims.chicka.in_room != 5:
-                screen.blit(self.east_a_chicka_close, (cam_x, 0))
-            elif anims.freddy.in_room == 3 and anims.chicka.in_room not in (5, 6):
+            if anims.chica.in_room == 5 and anims.freddy.in_room != 3 and anims.chica.in_room != 6:
+                screen.blit(self.east_a_chica_far, (cam_x, 0))
+            elif anims.chica.in_room == 6 and anims.freddy.in_room != 3 and anims.chica.in_room != 5:
+                screen.blit(self.east_a_chica_close, (cam_x, 0))
+            elif anims.freddy.in_room == 3 and anims.chica.in_room not in (5, 6):
                 screen.blit(self.east_a_freddy, (cam_x, 0))
             else:
                 screen.blit(self.east_a_none, (cam_x, 0))
             overlay = self.overlay_east
 
         elif loc == "East Hall B":
-            if anims.chicka.in_room == 7 and anims.freddy.in_room != 4:
-                screen.blit(self.east_b_chicka, (cam_x, 0))
-            elif anims.freddy.in_room == 4 and anims.chicka.in_room != 7:
+            if anims.chica.in_room == 7 and anims.freddy.in_room != 4:
+                screen.blit(self.east_b_chica, (cam_x, 0))
+            elif anims.freddy.in_room == 4 and anims.chica.in_room != 7:
                 screen.blit(self.east_b_freddy, (cam_x, 0))
             else:
                 screen.blit(self.east_b_none, (cam_x, 0))
@@ -682,19 +608,19 @@ class Renderer:
             overlay = self.overlay_pirate
 
         elif loc == "Restrooms":
-            if anims.chicka.in_room == 3 and anims.freddy.in_room != 2 and anims.chicka.in_room != 4:
-                screen.blit(self.rest_chicka_far, (cam_x, 0))
-            elif anims.chicka.in_room == 4 and anims.freddy.in_room != 2 and anims.chicka.in_room != 3:
-                screen.blit(self.rest_chicka_close, (cam_x, 0))
-            elif anims.freddy.in_room == 2 and anims.chicka.in_room not in (3, 4):
+            if anims.chica.in_room == 3 and anims.freddy.in_room != 2 and anims.chica.in_room != 4:
+                screen.blit(self.rest_chica_far, (cam_x, 0))
+            elif anims.chica.in_room == 4 and anims.freddy.in_room != 2 and anims.chica.in_room != 3:
+                screen.blit(self.rest_chica_close, (cam_x, 0))
+            elif anims.freddy.in_room == 2 and anims.chica.in_room not in (3, 4):
                 screen.blit(self.rest_freddy, (cam_x, 0))
             else:
                 screen.blit(self.rest_none, (cam_x, 0))
             overlay = self.overlay_rest
 
         elif loc == "Kitchen":
-            # FNAF-style kitchen: effectively audio-only. We still show a static image (42.png)
-            # and let the global camera interference overlay sell the effect.
+
+
             screen.blit(self.kitchen, (0, 0))
 
         elif loc == "West Hall A":
@@ -723,7 +649,7 @@ class Renderer:
             overlay = self.overlay_supply
 
         else:
-            # Fallback
+
             screen.blit(self.stage, (cam_x, 0))
 
         if overlay is not None:
@@ -747,10 +673,10 @@ class Renderer:
         screen.blit(self.static_frames_soft[idx], (ox, oy))
 
     def _draw_camera_minimap(self, screen: pygame.Surface, state: GameState) -> None:
-        # Ported from Window.paintComponent: minimap + clickable cam labels.
+
         screen.blit(self.camera_minimap, (825, 325))
 
-        # Blank squares behind labels (matches Java layout)
+
         for x, y in (
             (923, 343),
             (904, 399),
@@ -765,7 +691,7 @@ class Renderer:
         ):
             screen.blit(self.blank, (x, y))
 
-        # Highlight selected camera (simple border around the target square)
+
         selected = {
             "Show Stage": (923, 343),
             "Dining Area": (904, 399),
@@ -806,11 +732,11 @@ class Renderer:
         kind = state.timers.death_kind
         frame = state.timers.death_frame
 
-        # Play sounds once when death kind changes.
+
         if kind and kind != self._last_death_kind and frame <= 1:
             if kind == "bonnie":
                 self.assets.play("scream6.wav")
-            elif kind in ("chicka", "freddy", "foxy", "powerout"):
+            elif kind in ("chica", "freddy", "foxy", "powerout"):
                 self.assets.play("scream.wav")
             elif kind == "golden":
                 self.assets.play("goldenScream.wav")
@@ -820,9 +746,9 @@ class Renderer:
             idx = max(1, min(len(self.bonnie_death), frame)) - 1
             screen.blit(self.bonnie_death[idx], (0, 0))
             return
-        if kind == "chicka":
-            idx = max(1, min(len(self.chicka_death), frame)) - 1
-            screen.blit(self.chicka_death[idx], (0, 0))
+        if kind == "chica":
+            idx = max(1, min(len(self.chica_death), frame)) - 1
+            screen.blit(self.chica_death[idx], (0, 0))
             return
         if kind == "freddy":
             idx = max(1, min(len(self.freddy_death), frame)) - 1
@@ -841,5 +767,5 @@ class Renderer:
             screen.blit(self.powerout_frames[idx], (0, 0))
             return
 
-        # Fallback
+
         screen.fill((0, 0, 0))

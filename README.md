@@ -23,12 +23,17 @@ Note: this project uses `pygame-ce` (see `requirements.txt`), which provides the
 ## Controls
 
 - Mouse: interact with menu and office buttons
+- `Q`: toggle left light
+- `E`: toggle right light
+- `A`: toggle left door
+- `D`: toggle right door
+- `Space`: toggle cameras up/down
 - `ESC`: quit
 - `F1` (hold): fast-forward the night clock (test helper)
 - `F2`: hard reset (resets unlocked nights/menu progress, but keeps learned AI)
-- `F3`: unlock all nights (menu only)
+- `F3`: unlock all normal nights (1-4)
+- `F5`: toggle Advanced AI (menu only)
 - `F6`: toggle ML AI (menu only)
-- `Backspace`: back from Custom Night screen
 
 ## Save data
 

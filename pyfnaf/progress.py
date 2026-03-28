@@ -17,21 +17,19 @@ def progress_path(repo_root: Path) -> Path:
 def apply_progress_to_state(state: GameState, data: dict) -> None:
     menu = state.menu
 
-    # Defaults are already set in MenuState; only override if present.
+
     menu.contu = bool(data.get("contu", menu.contu))
-    # Custom Night is intentionally disabled.
-    menu.costom = False
 
     menu.noche1_unlocked = bool(data.get("noche1_unlocked", menu.noche1_unlocked))
     menu.noche2_unlocked = bool(data.get("noche2_unlocked", menu.noche2_unlocked))
     menu.noche3_unlocked = bool(data.get("noche3_unlocked", menu.noche3_unlocked))
     menu.noche4_unlocked = bool(data.get("noche4_unlocked", menu.noche4_unlocked))
 
-    # Ensure menu gating makes sense if any night beyond 1 is unlocked.
+
     if menu.noche2_unlocked or menu.noche3_unlocked or menu.noche4_unlocked:
         menu.contu = True
 
-    # Advanced AI model (optional, backward compatible)
+
     model = data.get("advanced_ai_model")
     has_model = False
     if isinstance(model, dict):
@@ -46,22 +44,22 @@ def apply_progress_to_state(state: GameState, data: dict) -> None:
             state.ai.learned_offset_foxy = max(-3.0, min(3.0, v))
             has_model = has_model or (abs(state.ai.learned_offset_foxy) > 1e-6)
 
-    # Advanced AI enabled (optional). If a learned model exists but the flag isn't present,
-    # auto-enable so the saved learning applies across all nights (backward compatible).
+
+
     enabled = data.get("advanced_ai_enabled")
     if isinstance(enabled, bool):
         state.flags.advanced_ai = enabled
     elif has_model:
         state.flags.advanced_ai = True
 
-    # ML AI (online bandit) persistence (optional)
+
     ml_enabled = data.get("ml_ai_enabled")
     if isinstance(ml_enabled, bool):
         state.flags.ml_ai = ml_enabled
 
     ml_bandit = data.get("ml_bandit")
     if isinstance(ml_bandit, dict):
-        # Shallow-validate structure: {bucket(str): {action(str): [alpha,beta]}}
+
         clean: dict[str, dict[str, list[float]]] = {}
         for bucket, actions in ml_bandit.items():
             if not isinstance(bucket, str):
@@ -80,7 +78,7 @@ def apply_progress_to_state(state: GameState, data: dict) -> None:
                 ):
                     a = float(ab[0])
                     b = float(ab[1])
-                    # Keep parameters sane; Beta requires >0
+
                     if a > 0.0 and b > 0.0:
                         out_actions[action] = [a, b]
             if out_actions:
@@ -89,7 +87,7 @@ def apply_progress_to_state(state: GameState, data: dict) -> None:
         if clean:
             state.ml.bandit = clean
 
-    # ML persisted player telemetry (optional)
+
     ml_user_stats = data.get("ml_user_stats")
     if isinstance(ml_user_stats, dict):
         cam = ml_user_stats.get("camera_ticks")
@@ -130,7 +128,7 @@ def apply_progress_to_state(state: GameState, data: dict) -> None:
             if isinstance(item, dict):
                 clean_log.append(item)
         if clean_log:
-            # Keep last N events only
+
             max_events = 800
             state.ml.event_log = clean_log[-max_events:]
 
@@ -157,8 +155,6 @@ def save_progress(repo_root: Path, state: GameState) -> None:
     data = {
         "version": 3,
         "contu": bool(state.menu.contu),
-        # Custom Night is disabled; keep this false for compatibility with old saves.
-        "costom": False,
         "noche1_unlocked": bool(state.menu.noche1_unlocked),
         "noche2_unlocked": bool(state.menu.noche2_unlocked),
         "noche3_unlocked": bool(state.menu.noche3_unlocked),
@@ -169,14 +165,14 @@ def save_progress(repo_root: Path, state: GameState) -> None:
             "foxy": float(state.ai.learned_offset_foxy),
         },
 
-        # ML AI (online bandit)
+
         "ml_ai_enabled": bool(state.flags.ml_ai),
     }
 
     if state.flags.ml_ai or (state.ml.bandit and isinstance(state.ml.bandit, dict)):
         data["ml_bandit"] = state.ml.bandit
 
-    # Persist aggregated stats + event log (bounded)
+
     if state.flags.ml_ai or state.ml.event_log or state.ml.camera_ticks:
         data["ml_user_stats"] = {
             "camera_ticks": state.ml.camera_ticks,
@@ -195,25 +191,19 @@ def save_progress(repo_root: Path, state: GameState) -> None:
             "run_id": int(state.ml.run_id),
         }
 
-        # Already capped in memory, but cap again for safety.
+
         data["ml_event_log"] = list(state.ml.event_log)[-800:]
 
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def clear_progress(repo_root: Path) -> None:
-    """Reinicia el progreso de noches, pero NO borra lo aprendido.
-
-    Requisito del proyecto: el sistema de aprendizaje (Advanced AI y/o ML AI)
-    debe persistir entre partidas. Por eso, este "hard reset" solo reinicia
-    desbloqueos del menú, pero conserva los parámetros aprendidos.
-    """
 
     path = progress_path(repo_root)
 
     existing = load_progress(repo_root) or {}
 
-    # Conservar aprendizaje si existe.
+
     advanced_ai_enabled = existing.get("advanced_ai_enabled", False)
     advanced_ai_model = existing.get("advanced_ai_model", {"common": 0.0, "foxy": 0.0})
     ml_ai_enabled = existing.get("ml_ai_enabled", False)
@@ -223,20 +213,19 @@ def clear_progress(repo_root: Path) -> None:
 
     data = {
         "version": 3,
-        # Reset de progreso del juego
+
         "contu": False,
-        "costom": False,
         "noche1_unlocked": True,
         "noche2_unlocked": False,
         "noche3_unlocked": False,
         "noche4_unlocked": False,
-        # Mantener aprendizaje
+
         "advanced_ai_enabled": bool(advanced_ai_enabled),
         "advanced_ai_model": advanced_ai_model,
         "ml_ai_enabled": bool(ml_ai_enabled),
     }
 
-    # Solo guardamos el modelo ML si existe.
+
     if isinstance(ml_bandit, dict) and ml_bandit:
         data["ml_bandit"] = ml_bandit
 
@@ -248,5 +237,5 @@ def clear_progress(repo_root: Path) -> None:
     try:
         path.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf-8")
     except Exception:
-        # Si falla (permisos/locked), ignorar; el juego igualmente reinicia en memoria.
+
         pass
