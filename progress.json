@@ -23,12 +23,12 @@
         3.561249999999997
       ],
       "freddy": [
-        1.064166666666668,
-        1.935833333333332
+        1.1347500000000026,
+        2.8652499999999974
       ],
       "foxy": [
-        2.220583333333333,
-        1.779416666666667
+        2.516333333333332,
+        2.483666666666668
       ],
       "bonnie_rush": [
         2.9988333333333346,
@@ -69,11 +69,11 @@
         1.65
       ],
       "bonnie_rush": [
-        2.700166666666669,
+        3.700166666666669,
         2.299833333333331
       ],
       "chicka_drain": [
-        1.0834166666666663,
+        2.0834166666666665,
         1.9165833333333337
       ],
       "bonnie_retreat": [
@@ -168,5218 +168,33 @@
   },
   "ml_user_stats": {
     "camera_ticks": {
-      "Show Stage": 18625,
-      "Backstage": 11244,
-      "Dining Area": 21108,
-      "Pirate Cove": 25069,
-      "West Hall B": 6765,
-      "Supply Closet": 2803,
-      "West Hall A": 8149,
-      "Kitchen": 3411,
-      "Restrooms": 1045,
-      "East Hall A": 12414,
-      "East Hall B": 7354
+      "Show Stage": 20916,
+      "Backstage": 11412,
+      "Dining Area": 22469,
+      "Pirate Cove": 28212,
+      "West Hall B": 7498,
+      "Supply Closet": 2931,
+      "West Hall A": 9091,
+      "Kitchen": 3781,
+      "Restrooms": 1628,
+      "East Hall A": 13326,
+      "East Hall B": 8552
     },
-    "total_ticks": 273310,
-    "total_camera_ticks": 117987,
-    "camera_switches": 676,
-    "left_door_closed_ticks": 64274,
-    "right_door_closed_ticks": 17437,
-    "left_light_on_ticks": 14552,
-    "right_light_on_ticks": 9408,
-    "left_door_toggles": 163,
-    "right_door_toggles": 37,
-    "left_light_toggles": 996,
-    "right_light_toggles": 527,
-    "event_seq": 3624,
+    "total_ticks": 317245,
+    "total_camera_ticks": 129816,
+    "camera_switches": 747,
+    "left_door_closed_ticks": 80906,
+    "right_door_closed_ticks": 25150,
+    "left_light_on_ticks": 19558,
+    "right_light_on_ticks": 11686,
+    "left_door_toggles": 226,
+    "right_door_toggles": 54,
+    "left_light_toggles": 1253,
+    "right_light_toggles": 629,
+    "event_seq": 4298,
     "run_id": 2
   },
   "ml_event_log": [
-    {
-      "id": 2825,
-      "run": 2,
-      "t": 4789,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2826,
-      "run": 2,
-      "t": 4869,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2827,
-      "run": 2,
-      "t": 5062,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2828,
-      "run": 2,
-      "t": 5080,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2829,
-      "run": 2,
-      "t": 5143,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 2830,
-      "run": 2,
-      "t": 5184,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 2831,
-      "run": 2,
-      "t": 5231,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 2832,
-      "run": 2,
-      "t": 5258,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2833,
-      "run": 2,
-      "t": 5285,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2834,
-      "run": 2,
-      "t": 5357,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2835,
-      "run": 2,
-      "t": 5444,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2836,
-      "run": 2,
-      "t": 5483,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2837,
-      "run": 2,
-      "t": 5493,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2838,
-      "run": 2,
-      "t": 5505,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2839,
-      "run": 2,
-      "t": 5583,
-      "type": "camera",
-      "frm": "Backstage",
-      "to": "Show Stage"
-    },
-    {
-      "id": 2840,
-      "run": 2,
-      "t": 5645,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2841,
-      "run": 2,
-      "t": 5761,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2842,
-      "run": 2,
-      "t": 6118,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2843,
-      "run": 2,
-      "t": 6144,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 2844,
-      "run": 2,
-      "t": 6158,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2845,
-      "run": 2,
-      "t": 6209,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2846,
-      "run": 2,
-      "t": 6224,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2847,
-      "run": 2,
-      "t": 6259,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2848,
-      "run": 2,
-      "t": 6272,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2849,
-      "run": 2,
-      "t": 6291,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2850,
-      "run": 2,
-      "t": 6372,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "East Hall A"
-    },
-    {
-      "id": 2851,
-      "run": 2,
-      "t": 6457,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2852,
-      "run": 2,
-      "t": 6526,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2853,
-      "run": 2,
-      "t": 6541,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2854,
-      "run": 2,
-      "t": 6633,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2855,
-      "run": 2,
-      "t": 6646,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2856,
-      "run": 2,
-      "t": 6690,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 2857,
-      "run": 2,
-      "t": 6721,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 2858,
-      "run": 2,
-      "t": 6761,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2859,
-      "run": 2,
-      "t": 6776,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2860,
-      "run": 2,
-      "t": 6815,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2861,
-      "run": 2,
-      "t": 6843,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2862,
-      "run": 2,
-      "t": 7013,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2863,
-      "run": 2,
-      "t": 7031,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2864,
-      "run": 2,
-      "t": 7061,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2865,
-      "run": 2,
-      "t": 7095,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 2866,
-      "run": 2,
-      "t": 7175,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2867,
-      "run": 2,
-      "t": 7285,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Backstage"
-    },
-    {
-      "id": 2868,
-      "run": 2,
-      "t": 7366,
-      "type": "camera",
-      "frm": "Backstage",
-      "to": "East Hall A"
-    },
-    {
-      "id": 2869,
-      "run": 2,
-      "t": 7460,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2870,
-      "run": 2,
-      "t": 7532,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2871,
-      "run": 2,
-      "t": 7562,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2872,
-      "run": 2,
-      "t": 7582,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2873,
-      "run": 2,
-      "t": 7628,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "Kitchen"
-    },
-    {
-      "id": 2874,
-      "run": 2,
-      "t": 7837,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2875,
-      "run": 2,
-      "t": 7926,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2876,
-      "run": 2,
-      "t": 7939,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2877,
-      "run": 2,
-      "t": 8125,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2878,
-      "run": 2,
-      "t": 8150,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2879,
-      "run": 2,
-      "t": 8182,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2880,
-      "run": 2,
-      "t": 8237,
-      "type": "camera",
-      "frm": "Kitchen",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2881,
-      "run": 2,
-      "t": 8325,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 2882,
-      "run": 2,
-      "t": 8387,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Backstage"
-    },
-    {
-      "id": 2883,
-      "run": 2,
-      "t": 8491,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2884,
-      "run": 2,
-      "t": 8563,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2885,
-      "run": 2,
-      "t": 8586,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2886,
-      "run": 2,
-      "t": 8748,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2887,
-      "run": 2,
-      "t": 8774,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2888,
-      "run": 2,
-      "t": 8797,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2889,
-      "run": 2,
-      "t": 8963,
-      "type": "camera",
-      "frm": "Backstage",
-      "to": "West Hall A"
-    },
-    {
-      "id": 2890,
-      "run": 2,
-      "t": 9060,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2891,
-      "run": 2,
-      "t": 9133,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2892,
-      "run": 2,
-      "t": 9160,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2893,
-      "run": 2,
-      "t": 9183,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2894,
-      "run": 2,
-      "t": 9245,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "West Hall B"
-    },
-    {
-      "id": 2895,
-      "run": 2,
-      "t": 9329,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "West Hall A"
-    },
-    {
-      "id": 2896,
-      "run": 2,
-      "t": 9492,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2897,
-      "run": 2,
-      "t": 9628,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2898,
-      "run": 2,
-      "t": 9676,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2899,
-      "run": 2,
-      "t": 9708,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2900,
-      "run": 2,
-      "t": 9781,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2901,
-      "run": 2,
-      "t": 9805,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2902,
-      "run": 2,
-      "t": 9830,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2903,
-      "run": 2,
-      "t": 9862,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "East Hall A"
-    },
-    {
-      "id": 2904,
-      "run": 2,
-      "t": 9954,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2905,
-      "run": 2,
-      "t": 10028,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2906,
-      "run": 2,
-      "t": 10084,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2907,
-      "run": 2,
-      "t": 10124,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2908,
-      "run": 2,
-      "t": 10165,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2909,
-      "run": 2,
-      "t": 10196,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2910,
-      "run": 2,
-      "t": 10250,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "West Hall A"
-    },
-    {
-      "id": 2911,
-      "run": 2,
-      "t": 10350,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "West Hall B"
-    },
-    {
-      "id": 2912,
-      "run": 2,
-      "t": 10468,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "Supply Closet"
-    },
-    {
-      "id": 2913,
-      "run": 2,
-      "t": 10626,
-      "type": "camera",
-      "frm": "Supply Closet",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 2914,
-      "run": 2,
-      "t": 10689,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Backstage"
-    },
-    {
-      "id": 2915,
-      "run": 2,
-      "t": 10801,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2916,
-      "run": 2,
-      "t": 10849,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2917,
-      "run": 2,
-      "t": 10868,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2918,
-      "run": 2,
-      "t": 10981,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2919,
-      "run": 2,
-      "t": 11004,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2920,
-      "run": 2,
-      "t": 11127,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2921,
-      "run": 2,
-      "t": 11160,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2922,
-      "run": 2,
-      "t": 11177,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 2923,
-      "run": 2,
-      "t": 11213,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2924,
-      "run": 2,
-      "t": 11258,
-      "type": "camera",
-      "frm": "Backstage",
-      "to": "East Hall A"
-    },
-    {
-      "id": 2925,
-      "run": 2,
-      "t": 11343,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "East Hall B"
-    },
-    {
-      "id": 2926,
-      "run": 2,
-      "t": 11443,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2927,
-      "run": 2,
-      "t": 11515,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2928,
-      "run": 2,
-      "t": 11531,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2929,
-      "run": 2,
-      "t": 11613,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2930,
-      "run": 2,
-      "t": 11626,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2931,
-      "run": 2,
-      "t": 11649,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2932,
-      "run": 2,
-      "t": 11685,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2933,
-      "run": 2,
-      "t": 11765,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2934,
-      "run": 2,
-      "t": 11795,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2935,
-      "run": 2,
-      "t": 11911,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2936,
-      "run": 2,
-      "t": 11950,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2937,
-      "run": 2,
-      "t": 12056,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2938,
-      "run": 2,
-      "t": 12088,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2939,
-      "run": 2,
-      "t": 12135,
-      "type": "door",
-      "side": "right",
-      "open": false
-    },
-    {
-      "id": 2940,
-      "run": 2,
-      "t": 12247,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 2941,
-      "run": 2,
-      "t": 12266,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2942,
-      "run": 2,
-      "t": 12299,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2943,
-      "run": 2,
-      "t": 12319,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2944,
-      "run": 2,
-      "t": 12382,
-      "type": "camera",
-      "frm": "East Hall B",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2945,
-      "run": 2,
-      "t": 12542,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "West Hall A"
-    },
-    {
-      "id": 2946,
-      "run": 2,
-      "t": 12628,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "West Hall B"
-    },
-    {
-      "id": 2947,
-      "run": 2,
-      "t": 12710,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "Supply Closet"
-    },
-    {
-      "id": 2948,
-      "run": 2,
-      "t": 12829,
-      "type": "camera",
-      "frm": "Supply Closet",
-      "to": "Backstage"
-    },
-    {
-      "id": 2949,
-      "run": 2,
-      "t": 12928,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2950,
-      "run": 2,
-      "t": 12993,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2951,
-      "run": 2,
-      "t": 13006,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2952,
-      "run": 2,
-      "t": 13092,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2953,
-      "run": 2,
-      "t": 13114,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2954,
-      "run": 2,
-      "t": 13210,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2955,
-      "run": 2,
-      "t": 13237,
-      "type": "door",
-      "side": "right",
-      "open": true
-    },
-    {
-      "id": 2956,
-      "run": 2,
-      "t": 13259,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2957,
-      "run": 2,
-      "t": 13300,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2958,
-      "run": 2,
-      "t": 13347,
-      "type": "camera",
-      "frm": "Backstage",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2959,
-      "run": 2,
-      "t": 13418,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 2960,
-      "run": 2,
-      "t": 13503,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "West Hall A"
-    },
-    {
-      "id": 2961,
-      "run": 2,
-      "t": 13588,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "West Hall B"
-    },
-    {
-      "id": 2962,
-      "run": 2,
-      "t": 13654,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2963,
-      "run": 2,
-      "t": 13721,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2964,
-      "run": 2,
-      "t": 13744,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2965,
-      "run": 2,
-      "t": 13792,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2966,
-      "run": 2,
-      "t": 13846,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "Backstage"
-    },
-    {
-      "id": 2967,
-      "run": 2,
-      "t": 13952,
-      "type": "camera",
-      "frm": "Backstage",
-      "to": "Supply Closet"
-    },
-    {
-      "id": 2968,
-      "run": 2,
-      "t": 14050,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2969,
-      "run": 2,
-      "t": 14088,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2970,
-      "run": 2,
-      "t": 14115,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2971,
-      "run": 2,
-      "t": 14146,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2972,
-      "run": 2,
-      "t": 14179,
-      "type": "camera",
-      "frm": "Supply Closet",
-      "to": "West Hall A"
-    },
-    {
-      "id": 2973,
-      "run": 2,
-      "t": 14292,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "West Hall B"
-    },
-    {
-      "id": 2974,
-      "run": 2,
-      "t": 14420,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2975,
-      "run": 2,
-      "t": 14578,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2976,
-      "run": 2,
-      "t": 14627,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "East Hall A"
-    },
-    {
-      "id": 2977,
-      "run": 2,
-      "t": 14713,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "East Hall B"
-    },
-    {
-      "id": 2978,
-      "run": 2,
-      "t": 14779,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2979,
-      "run": 2,
-      "t": 318,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2980,
-      "run": 2,
-      "t": 383,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2981,
-      "run": 2,
-      "t": 432,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2982,
-      "run": 2,
-      "t": 449,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2983,
-      "run": 2,
-      "t": 476,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2984,
-      "run": 2,
-      "t": 532,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 2985,
-      "run": 2,
-      "t": 560,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Dining Area"
-    },
-    {
-      "id": 2986,
-      "run": 2,
-      "t": 651,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2987,
-      "run": 2,
-      "t": 669,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2988,
-      "run": 2,
-      "t": 695,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2989,
-      "run": 2,
-      "t": 813,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 2990,
-      "run": 2,
-      "t": 843,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 2991,
-      "run": 2,
-      "t": 908,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 2992,
-      "run": 2,
-      "t": 933,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 2993,
-      "run": 2,
-      "t": 971,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2994,
-      "run": 2,
-      "t": 979,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2995,
-      "run": 2,
-      "t": 990,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 2996,
-      "run": 2,
-      "t": 1076,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 2997,
-      "run": 2,
-      "t": 1159,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 2998,
-      "run": 2,
-      "t": 1177,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 2999,
-      "run": 2,
-      "t": 1256,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3000,
-      "run": 2,
-      "t": 1274,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3001,
-      "run": 2,
-      "t": 1317,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3002,
-      "run": 2,
-      "t": 1335,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3003,
-      "run": 2,
-      "t": 1359,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3004,
-      "run": 2,
-      "t": 1381,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3005,
-      "run": 2,
-      "t": 1391,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3006,
-      "run": 2,
-      "t": 1471,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3007,
-      "run": 2,
-      "t": 1512,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3008,
-      "run": 2,
-      "t": 1622,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Dining Area"
-    },
-    {
-      "id": 3009,
-      "run": 2,
-      "t": 1692,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3010,
-      "run": 2,
-      "t": 1728,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3011,
-      "run": 2,
-      "t": 1777,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3012,
-      "run": 2,
-      "t": 1787,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3013,
-      "run": 2,
-      "t": 1825,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3014,
-      "run": 2,
-      "t": 1881,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3015,
-      "run": 2,
-      "t": 1895,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3016,
-      "run": 2,
-      "t": 1928,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3017,
-      "run": 2,
-      "t": 2052,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3018,
-      "run": 2,
-      "t": 2079,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3019,
-      "run": 2,
-      "t": 2199,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3020,
-      "run": 2,
-      "t": 2211,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3021,
-      "run": 2,
-      "t": 2230,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3022,
-      "run": 2,
-      "t": 2263,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3023,
-      "run": 2,
-      "t": 2280,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3024,
-      "run": 2,
-      "t": 2302,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3025,
-      "run": 2,
-      "t": 2350,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3026,
-      "run": 2,
-      "t": 2394,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3027,
-      "run": 2,
-      "t": 2498,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3028,
-      "run": 2,
-      "t": 2517,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3029,
-      "run": 2,
-      "t": 2583,
-      "type": "door",
-      "side": "right",
-      "open": true
-    },
-    {
-      "id": 3030,
-      "run": 2,
-      "t": 2714,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3031,
-      "run": 2,
-      "t": 2729,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3032,
-      "run": 2,
-      "t": 2748,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3033,
-      "run": 2,
-      "t": 2810,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3034,
-      "run": 2,
-      "t": 3004,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3035,
-      "run": 2,
-      "t": 3027,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3036,
-      "run": 2,
-      "t": 3099,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3037,
-      "run": 2,
-      "t": 3116,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3038,
-      "run": 2,
-      "t": 3140,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3039,
-      "run": 2,
-      "t": 3229,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "West Hall A"
-    },
-    {
-      "id": 3040,
-      "run": 2,
-      "t": 3320,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3041,
-      "run": 2,
-      "t": 3400,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3042,
-      "run": 2,
-      "t": 3480,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3043,
-      "run": 2,
-      "t": 3505,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3044,
-      "run": 2,
-      "t": 3530,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3045,
-      "run": 2,
-      "t": 3563,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3046,
-      "run": 2,
-      "t": 3699,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3047,
-      "run": 2,
-      "t": 3761,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3048,
-      "run": 2,
-      "t": 3807,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3049,
-      "run": 2,
-      "t": 3826,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3050,
-      "run": 2,
-      "t": 3902,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3051,
-      "run": 2,
-      "t": 3918,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3052,
-      "run": 2,
-      "t": 4014,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3053,
-      "run": 2,
-      "t": 4039,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3054,
-      "run": 2,
-      "t": 4228,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3055,
-      "run": 2,
-      "t": 4243,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3056,
-      "run": 2,
-      "t": 4571,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3057,
-      "run": 2,
-      "t": 4598,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3058,
-      "run": 2,
-      "t": 4616,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3059,
-      "run": 2,
-      "t": 4656,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3060,
-      "run": 2,
-      "t": 4685,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3061,
-      "run": 2,
-      "t": 4713,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3062,
-      "run": 2,
-      "t": 4742,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3063,
-      "run": 2,
-      "t": 4800,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3064,
-      "run": 2,
-      "t": 4830,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3065,
-      "run": 2,
-      "t": 5002,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3066,
-      "run": 2,
-      "t": 5013,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3067,
-      "run": 2,
-      "t": 5032,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3068,
-      "run": 2,
-      "t": 5094,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3069,
-      "run": 2,
-      "t": 5168,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3070,
-      "run": 2,
-      "t": 5251,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3071,
-      "run": 2,
-      "t": 5317,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3072,
-      "run": 2,
-      "t": 5352,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3073,
-      "run": 2,
-      "t": 5409,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3074,
-      "run": 2,
-      "t": 5481,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Dining Area"
-    },
-    {
-      "id": 3075,
-      "run": 2,
-      "t": 5623,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3076,
-      "run": 2,
-      "t": 5680,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3077,
-      "run": 2,
-      "t": 5705,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3078,
-      "run": 2,
-      "t": 5792,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3079,
-      "run": 2,
-      "t": 5805,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3080,
-      "run": 2,
-      "t": 5823,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3081,
-      "run": 2,
-      "t": 5878,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3082,
-      "run": 2,
-      "t": 5887,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3083,
-      "run": 2,
-      "t": 5930,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3084,
-      "run": 2,
-      "t": 5940,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3085,
-      "run": 2,
-      "t": 6174,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3086,
-      "run": 2,
-      "t": 6210,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3087,
-      "run": 2,
-      "t": 6224,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3088,
-      "run": 2,
-      "t": 6243,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3089,
-      "run": 2,
-      "t": 6276,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3090,
-      "run": 2,
-      "t": 6420,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3091,
-      "run": 2,
-      "t": 6462,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3092,
-      "run": 2,
-      "t": 6476,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3093,
-      "run": 2,
-      "t": 6577,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3094,
-      "run": 2,
-      "t": 6607,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3095,
-      "run": 2,
-      "t": 7270,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3096,
-      "run": 2,
-      "t": 7284,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3097,
-      "run": 2,
-      "t": 7323,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3098,
-      "run": 2,
-      "t": 7345,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3099,
-      "run": 2,
-      "t": 7542,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3100,
-      "run": 2,
-      "t": 7616,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Dining Area"
-    },
-    {
-      "id": 3101,
-      "run": 2,
-      "t": 7680,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3102,
-      "run": 2,
-      "t": 7738,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3103,
-      "run": 2,
-      "t": 7814,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3104,
-      "run": 2,
-      "t": 7827,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3105,
-      "run": 2,
-      "t": 7933,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3106,
-      "run": 2,
-      "t": 7947,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3107,
-      "run": 2,
-      "t": 8400,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3108,
-      "run": 2,
-      "t": 8414,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3109,
-      "run": 2,
-      "t": 8446,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3110,
-      "run": 2,
-      "t": 8476,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3111,
-      "run": 2,
-      "t": 8511,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3112,
-      "run": 2,
-      "t": 8529,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3113,
-      "run": 2,
-      "t": 8546,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3114,
-      "run": 2,
-      "t": 8561,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3115,
-      "run": 2,
-      "t": 8571,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3116,
-      "run": 2,
-      "t": 8581,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3117,
-      "run": 2,
-      "t": 8592,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3118,
-      "run": 2,
-      "t": 8601,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3119,
-      "run": 2,
-      "t": 8614,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3120,
-      "run": 2,
-      "t": 8624,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3121,
-      "run": 2,
-      "t": 8633,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3122,
-      "run": 2,
-      "t": 8641,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3123,
-      "run": 2,
-      "t": 8653,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3124,
-      "run": 2,
-      "t": 8663,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3125,
-      "run": 2,
-      "t": 8673,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3126,
-      "run": 2,
-      "t": 8684,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3127,
-      "run": 2,
-      "t": 8691,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3128,
-      "run": 2,
-      "t": 8706,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3129,
-      "run": 2,
-      "t": 8713,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3130,
-      "run": 2,
-      "t": 8725,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3131,
-      "run": 2,
-      "t": 8783,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3132,
-      "run": 2,
-      "t": 8794,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3133,
-      "run": 2,
-      "t": 8921,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3134,
-      "run": 2,
-      "t": 8934,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3135,
-      "run": 2,
-      "t": 9055,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3136,
-      "run": 2,
-      "t": 9072,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3137,
-      "run": 2,
-      "t": 9670,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3138,
-      "run": 2,
-      "t": 9685,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3139,
-      "run": 2,
-      "t": 9705,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3140,
-      "run": 2,
-      "t": 9783,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3141,
-      "run": 2,
-      "t": 9803,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3142,
-      "run": 2,
-      "t": 9831,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3143,
-      "run": 2,
-      "t": 9911,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3144,
-      "run": 2,
-      "t": 9983,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3145,
-      "run": 2,
-      "t": 9995,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3146,
-      "run": 2,
-      "t": 10013,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3147,
-      "run": 2,
-      "t": 10161,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3148,
-      "run": 2,
-      "t": 10166,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3149,
-      "run": 2,
-      "t": 10677,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3150,
-      "run": 2,
-      "t": 10690,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3151,
-      "run": 2,
-      "t": 10730,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3152,
-      "run": 2,
-      "t": 10772,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3153,
-      "run": 2,
-      "t": 10859,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3154,
-      "run": 2,
-      "t": 10941,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3155,
-      "run": 2,
-      "t": 10986,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3156,
-      "run": 2,
-      "t": 11036,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3157,
-      "run": 2,
-      "t": 11103,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3158,
-      "run": 2,
-      "t": 11120,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3159,
-      "run": 2,
-      "t": 11191,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3160,
-      "run": 2,
-      "t": 11212,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3161,
-      "run": 2,
-      "t": 11239,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3162,
-      "run": 2,
-      "t": 11497,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3163,
-      "run": 2,
-      "t": 11535,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3164,
-      "run": 2,
-      "t": 11629,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3165,
-      "run": 2,
-      "t": 11652,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3166,
-      "run": 2,
-      "t": 12022,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3167,
-      "run": 2,
-      "t": 12048,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3168,
-      "run": 2,
-      "t": 12378,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3169,
-      "run": 2,
-      "t": 12406,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3170,
-      "run": 2,
-      "t": 12429,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3171,
-      "run": 2,
-      "t": 12461,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3172,
-      "run": 2,
-      "t": 12491,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3173,
-      "run": 2,
-      "t": 12568,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3174,
-      "run": 2,
-      "t": 12657,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3175,
-      "run": 2,
-      "t": 12966,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3176,
-      "run": 2,
-      "t": 13096,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3177,
-      "run": 2,
-      "t": 13138,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3178,
-      "run": 2,
-      "t": 13340,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3179,
-      "run": 2,
-      "t": 13352,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3180,
-      "run": 2,
-      "t": 13388,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3181,
-      "run": 2,
-      "t": 13444,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3182,
-      "run": 2,
-      "t": 13460,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3183,
-      "run": 2,
-      "t": 13582,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3184,
-      "run": 2,
-      "t": 13668,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3185,
-      "run": 2,
-      "t": 13765,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3186,
-      "run": 2,
-      "t": 13776,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3187,
-      "run": 2,
-      "t": 13823,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3188,
-      "run": 2,
-      "t": 13844,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3189,
-      "run": 2,
-      "t": 13869,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3190,
-      "run": 2,
-      "t": 13884,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3191,
-      "run": 2,
-      "t": 13995,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3192,
-      "run": 2,
-      "t": 14008,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3193,
-      "run": 2,
-      "t": 14136,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3194,
-      "run": 2,
-      "t": 14149,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3195,
-      "run": 2,
-      "t": 14179,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3196,
-      "run": 2,
-      "t": 14228,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3197,
-      "run": 2,
-      "t": 14352,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Dining Area"
-    },
-    {
-      "id": 3198,
-      "run": 2,
-      "t": 14436,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3199,
-      "run": 2,
-      "t": 14488,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3200,
-      "run": 2,
-      "t": 14509,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3201,
-      "run": 2,
-      "t": 14554,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3202,
-      "run": 2,
-      "t": 14635,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3203,
-      "run": 2,
-      "t": 14663,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3204,
-      "run": 2,
-      "t": 14720,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3205,
-      "run": 2,
-      "t": 14748,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3206,
-      "run": 2,
-      "t": 14856,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3207,
-      "run": 2,
-      "t": 14876,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3208,
-      "run": 2,
-      "t": 14898,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3209,
-      "run": 2,
-      "t": 14960,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3210,
-      "run": 2,
-      "t": 15048,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3211,
-      "run": 2,
-      "t": 15073,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3212,
-      "run": 2,
-      "t": 15201,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3213,
-      "run": 2,
-      "t": 15223,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3214,
-      "run": 2,
-      "t": 15333,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3215,
-      "run": 2,
-      "t": 15347,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3216,
-      "run": 2,
-      "t": 15377,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3217,
-      "run": 2,
-      "t": 15420,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3218,
-      "run": 2,
-      "t": 15469,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3219,
-      "run": 2,
-      "t": 15483,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3220,
-      "run": 2,
-      "t": 15564,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3221,
-      "run": 2,
-      "t": 15582,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3222,
-      "run": 2,
-      "t": 15675,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3223,
-      "run": 2,
-      "t": 15694,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3224,
-      "run": 2,
-      "t": 15737,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3225,
-      "run": 2,
-      "t": 15757,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3226,
-      "run": 2,
-      "t": 16002,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3227,
-      "run": 2,
-      "t": 16020,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3228,
-      "run": 2,
-      "t": 16136,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3229,
-      "run": 2,
-      "t": 16194,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3230,
-      "run": 2,
-      "t": 16217,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3231,
-      "run": 2,
-      "t": 16396,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3232,
-      "run": 2,
-      "t": 16414,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3233,
-      "run": 2,
-      "t": 16441,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3234,
-      "run": 2,
-      "t": 16472,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3235,
-      "run": 2,
-      "t": 16504,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3236,
-      "run": 2,
-      "t": 16532,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3237,
-      "run": 2,
-      "t": 16894,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3238,
-      "run": 2,
-      "t": 16950,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3239,
-      "run": 2,
-      "t": 17095,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3240,
-      "run": 2,
-      "t": 17114,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3241,
-      "run": 2,
-      "t": 17135,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3242,
-      "run": 2,
-      "t": 17160,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3243,
-      "run": 2,
-      "t": 17195,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3244,
-      "run": 2,
-      "t": 17240,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3245,
-      "run": 2,
-      "t": 17409,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3246,
-      "run": 2,
-      "t": 17516,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3247,
-      "run": 2,
-      "t": 17548,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3248,
-      "run": 2,
-      "t": 17590,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3249,
-      "run": 2,
-      "t": 17658,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Kitchen"
-    },
-    {
-      "id": 3250,
-      "run": 2,
-      "t": 17772,
-      "type": "camera",
-      "frm": "Kitchen",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3251,
-      "run": 2,
-      "t": 17876,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3252,
-      "run": 2,
-      "t": 17891,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3253,
-      "run": 2,
-      "t": 17921,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3254,
-      "run": 2,
-      "t": 17979,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3255,
-      "run": 2,
-      "t": 18004,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3256,
-      "run": 2,
-      "t": 18030,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3257,
-      "run": 2,
-      "t": 18619,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3258,
-      "run": 2,
-      "t": 18639,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3259,
-      "run": 2,
-      "t": 18659,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3260,
-      "run": 2,
-      "t": 18689,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3261,
-      "run": 2,
-      "t": 18717,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3262,
-      "run": 2,
-      "t": 18742,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3263,
-      "run": 2,
-      "t": 18844,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3264,
-      "run": 2,
-      "t": 18930,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3265,
-      "run": 2,
-      "t": 18987,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3266,
-      "run": 2,
-      "t": 19005,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3267,
-      "run": 2,
-      "t": 19087,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3268,
-      "run": 2,
-      "t": 19102,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3269,
-      "run": 2,
-      "t": 19127,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3270,
-      "run": 2,
-      "t": 19165,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3271,
-      "run": 2,
-      "t": 19283,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3272,
-      "run": 2,
-      "t": 19347,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3273,
-      "run": 2,
-      "t": 19367,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3274,
-      "run": 2,
-      "t": 19383,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3275,
-      "run": 2,
-      "t": 19540,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3276,
-      "run": 2,
-      "t": 19551,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3277,
-      "run": 2,
-      "t": 19598,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3278,
-      "run": 2,
-      "t": 19606,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3279,
-      "run": 2,
-      "t": 19636,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3280,
-      "run": 2,
-      "t": 19656,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3281,
-      "run": 2,
-      "t": 19677,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3282,
-      "run": 2,
-      "t": 19753,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3283,
-      "run": 2,
-      "t": 19776,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3284,
-      "run": 2,
-      "t": 19786,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3285,
-      "run": 2,
-      "t": 19798,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3286,
-      "run": 2,
-      "t": 19805,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3287,
-      "run": 2,
-      "t": 19816,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3288,
-      "run": 2,
-      "t": 19823,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3289,
-      "run": 2,
-      "t": 19832,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3290,
-      "run": 2,
-      "t": 19840,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3291,
-      "run": 2,
-      "t": 19944,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3292,
-      "run": 2,
-      "t": 19958,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3293,
-      "run": 2,
-      "t": 20034,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3294,
-      "run": 2,
-      "t": 20063,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3295,
-      "run": 2,
-      "t": 20117,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3296,
-      "run": 2,
-      "t": 20134,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3297,
-      "run": 2,
-      "t": 20154,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3298,
-      "run": 2,
-      "t": 20174,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3299,
-      "run": 2,
-      "t": 20218,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3300,
-      "run": 2,
-      "t": 20334,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3301,
-      "run": 2,
-      "t": 20377,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3302,
-      "run": 2,
-      "t": 20422,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3303,
-      "run": 2,
-      "t": 20462,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "West Hall A"
-    },
-    {
-      "id": 3304,
-      "run": 2,
-      "t": 20463,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3305,
-      "run": 2,
-      "t": 20463,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3306,
-      "run": 2,
-      "t": 20973,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3307,
-      "run": 2,
-      "t": 20996,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3308,
-      "run": 2,
-      "t": 21039,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3309,
-      "run": 2,
-      "t": 21084,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3310,
-      "run": 2,
-      "t": 21161,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3311,
-      "run": 2,
-      "t": 21221,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3312,
-      "run": 2,
-      "t": 21243,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3313,
-      "run": 2,
-      "t": 21458,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3314,
-      "run": 2,
-      "t": 21510,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3315,
-      "run": 2,
-      "t": 21529,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3316,
-      "run": 2,
-      "t": 21688,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3317,
-      "run": 2,
-      "t": 21706,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3318,
-      "run": 2,
-      "t": 21822,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3319,
-      "run": 2,
-      "t": 21837,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3320,
-      "run": 2,
-      "t": 21948,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3321,
-      "run": 2,
-      "t": 21965,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3322,
-      "run": 2,
-      "t": 22022,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3323,
-      "run": 2,
-      "t": 22063,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3324,
-      "run": 2,
-      "t": 22108,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3325,
-      "run": 2,
-      "t": 22123,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3326,
-      "run": 2,
-      "t": 22242,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3327,
-      "run": 2,
-      "t": 22261,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3328,
-      "run": 2,
-      "t": 22509,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3329,
-      "run": 2,
-      "t": 22524,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3330,
-      "run": 2,
-      "t": 22573,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3331,
-      "run": 2,
-      "t": 22608,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3332,
-      "run": 2,
-      "t": 22732,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3333,
-      "run": 2,
-      "t": 22781,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3334,
-      "run": 2,
-      "t": 22816,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3335,
-      "run": 2,
-      "t": 23028,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3336,
-      "run": 2,
-      "t": 23058,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3337,
-      "run": 2,
-      "t": 23089,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3338,
-      "run": 2,
-      "t": 23285,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3339,
-      "run": 2,
-      "t": 23301,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3340,
-      "run": 2,
-      "t": 23356,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3341,
-      "run": 2,
-      "t": 23381,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3342,
-      "run": 2,
-      "t": 23411,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3343,
-      "run": 2,
-      "t": 23699,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3344,
-      "run": 2,
-      "t": 23713,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3345,
-      "run": 2,
-      "t": 23793,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3346,
-      "run": 2,
-      "t": 23814,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3347,
-      "run": 2,
-      "t": 23829,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3348,
-      "run": 2,
-      "t": 23922,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3349,
-      "run": 2,
-      "t": 23945,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3350,
-      "run": 2,
-      "t": 24004,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3351,
-      "run": 2,
-      "t": 24022,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3352,
-      "run": 2,
-      "t": 24045,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3353,
-      "run": 2,
-      "t": 24068,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3354,
-      "run": 2,
-      "t": 24146,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3355,
-      "run": 2,
-      "t": 24256,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "West Hall A"
-    },
-    {
-      "id": 3356,
-      "run": 2,
-      "t": 24332,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "West Hall B"
-    },
-    {
-      "id": 3357,
-      "run": 2,
-      "t": 24381,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "East Hall A"
-    },
-    {
-      "id": 3358,
-      "run": 2,
-      "t": 24468,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "East Hall B"
-    },
-    {
-      "id": 3359,
-      "run": 2,
-      "t": 24603,
-      "type": "camera",
-      "frm": "East Hall B",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3360,
-      "run": 2,
-      "t": 24687,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3361,
-      "run": 2,
-      "t": 24740,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3362,
-      "run": 2,
-      "t": 24768,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3363,
-      "run": 2,
-      "t": 24874,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3364,
-      "run": 2,
-      "t": 24903,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3365,
-      "run": 2,
-      "t": 25029,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3366,
-      "run": 2,
-      "t": 25085,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "West Hall A"
-    },
-    {
-      "id": 3367,
-      "run": 2,
-      "t": 25086,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3368,
-      "run": 2,
-      "t": 25086,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3369,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3370,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3371,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3372,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3373,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3374,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3375,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3376,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3377,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3378,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3379,
-      "run": 2,
-      "t": 25086,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3380,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3381,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3382,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3383,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3384,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3385,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3386,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3387,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3388,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3389,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3390,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3391,
-      "run": 2,
-      "t": 25086,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3392,
-      "run": 2,
-      "t": 25211,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3393,
-      "run": 2,
-      "t": 25338,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3394,
-      "run": 2,
-      "t": 25413,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3395,
-      "run": 2,
-      "t": 25448,
-      "type": "camera",
-      "frm": "West Hall A",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3396,
-      "run": 2,
-      "t": 25538,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3397,
-      "run": 2,
-      "t": 25581,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3398,
-      "run": 2,
-      "t": 25618,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3399,
-      "run": 2,
-      "t": 25663,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3400,
-      "run": 2,
-      "t": 25687,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3401,
-      "run": 2,
-      "t": 25727,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3402,
-      "run": 2,
-      "t": 25873,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3403,
-      "run": 2,
-      "t": 25889,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3404,
-      "run": 2,
-      "t": 25935,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3405,
-      "run": 2,
-      "t": 25984,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3406,
-      "run": 2,
-      "t": 26086,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3407,
-      "run": 2,
-      "t": 26173,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3408,
-      "run": 2,
-      "t": 26198,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3409,
-      "run": 2,
-      "t": 26515,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3410,
-      "run": 2,
-      "t": 26555,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3411,
-      "run": 2,
-      "t": 26632,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3412,
-      "run": 2,
-      "t": 26674,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3413,
-      "run": 2,
-      "t": 26692,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3414,
-      "run": 2,
-      "t": 26723,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3415,
-      "run": 2,
-      "t": 26741,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3416,
-      "run": 2,
-      "t": 26770,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3417,
-      "run": 2,
-      "t": 26784,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3418,
-      "run": 2,
-      "t": 26875,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3419,
-      "run": 2,
-      "t": 26912,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3420,
-      "run": 2,
-      "t": 26937,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3421,
-      "run": 2,
-      "t": 26957,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3422,
-      "run": 2,
-      "t": 26977,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3423,
-      "run": 2,
-      "t": 27005,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3424,
-      "run": 2,
-      "t": 27028,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3425,
-      "run": 2,
-      "t": 27054,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3426,
-      "run": 2,
-      "t": 27078,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3427,
-      "run": 2,
-      "t": 27106,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3428,
-      "run": 2,
-      "t": 27133,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3429,
-      "run": 2,
-      "t": 27166,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3430,
-      "run": 2,
-      "t": 27191,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3431,
-      "run": 2,
-      "t": 27226,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3432,
-      "run": 2,
-      "t": 27275,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3433,
-      "run": 2,
-      "t": 27302,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3434,
-      "run": 2,
-      "t": 27319,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3435,
-      "run": 2,
-      "t": 27345,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3436,
-      "run": 2,
-      "t": 27394,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "East Hall B"
-    },
-    {
-      "id": 3437,
-      "run": 2,
-      "t": 27472,
-      "type": "camera",
-      "frm": "East Hall B",
-      "to": "East Hall A"
-    },
-    {
-      "id": 3438,
-      "run": 2,
-      "t": 27609,
-      "type": "camera",
-      "frm": "East Hall A",
-      "to": "Kitchen"
-    },
-    {
-      "id": 3439,
-      "run": 2,
-      "t": 27675,
-      "type": "camera",
-      "frm": "Kitchen",
-      "to": "Dining Area"
-    },
-    {
-      "id": 3440,
-      "run": 2,
-      "t": 27836,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3441,
-      "run": 2,
-      "t": 27924,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "Show Stage"
-    },
-    {
-      "id": 3442,
-      "run": 2,
-      "t": 28061,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3443,
-      "run": 2,
-      "t": 28125,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3444,
-      "run": 2,
-      "t": 28154,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3445,
-      "run": 2,
-      "t": 28171,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3446,
-      "run": 2,
-      "t": 28219,
-      "type": "camera",
-      "frm": "Show Stage",
-      "to": "Dining Area"
-    },
-    {
-      "id": 3447,
-      "run": 2,
-      "t": 28460,
-      "type": "camera",
-      "frm": "Dining Area",
-      "to": "Kitchen"
-    },
-    {
-      "id": 3448,
-      "run": 2,
-      "t": 28484,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3449,
-      "run": 2,
-      "t": 28541,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3450,
-      "run": 2,
-      "t": 28558,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3451,
-      "run": 2,
-      "t": 28573,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3452,
-      "run": 2,
-      "t": 28706,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3453,
-      "run": 2,
-      "t": 28746,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3454,
-      "run": 2,
-      "t": 28827,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3455,
-      "run": 2,
-      "t": 28886,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3456,
-      "run": 2,
-      "t": 28923,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3457,
-      "run": 2,
-      "t": 28933,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3458,
-      "run": 2,
-      "t": 28943,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3459,
-      "run": 2,
-      "t": 28948,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3460,
-      "run": 2,
-      "t": 28955,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3461,
-      "run": 2,
-      "t": 28960,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3462,
-      "run": 2,
-      "t": 28967,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3463,
-      "run": 2,
-      "t": 28974,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3464,
-      "run": 2,
-      "t": 28981,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3465,
-      "run": 2,
-      "t": 28990,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3466,
-      "run": 2,
-      "t": 28995,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3467,
-      "run": 2,
-      "t": 29004,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3468,
-      "run": 2,
-      "t": 29009,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3469,
-      "run": 2,
-      "t": 29018,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3470,
-      "run": 2,
-      "t": 29025,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3471,
-      "run": 2,
-      "t": 29035,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3472,
-      "run": 2,
-      "t": 29140,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3473,
-      "run": 2,
-      "t": 29154,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3474,
-      "run": 2,
-      "t": 29167,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3475,
-      "run": 2,
-      "t": 29182,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3476,
-      "run": 2,
-      "t": 29195,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3477,
-      "run": 2,
-      "t": 29214,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3478,
-      "run": 2,
-      "t": 29239,
-      "type": "door",
-      "side": "right",
-      "open": false
-    },
-    {
-      "id": 3479,
-      "run": 2,
-      "t": 29344,
-      "type": "door",
-      "side": "right",
-      "open": true
-    },
-    {
-      "id": 3480,
-      "run": 2,
-      "t": 29393,
-      "type": "door",
-      "side": "right",
-      "open": false
-    },
-    {
-      "id": 3481,
-      "run": 2,
-      "t": 29420,
-      "type": "door",
-      "side": "right",
-      "open": true
-    },
-    {
-      "id": 3482,
-      "run": 2,
-      "t": 29451,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3483,
-      "run": 2,
-      "t": 29472,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3484,
-      "run": 2,
-      "t": 29565,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3485,
-      "run": 2,
-      "t": 29580,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3486,
-      "run": 2,
-      "t": 29601,
-      "type": "door",
-      "side": "left",
-      "open": true
-    },
-    {
-      "id": 3487,
-      "run": 2,
-      "t": 29638,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3488,
-      "run": 2,
-      "t": 29690,
-      "type": "camera",
-      "frm": "Kitchen",
-      "to": "Pirate Cove"
-    },
-    {
-      "id": 3489,
-      "run": 2,
-      "t": 29773,
-      "type": "monitor",
-      "target_up": false
-    },
-    {
-      "id": 3490,
-      "run": 2,
-      "t": 29806,
-      "type": "door",
-      "side": "left",
-      "open": false
-    },
-    {
-      "id": 3491,
-      "run": 2,
-      "t": 29830,
-      "type": "monitor",
-      "target_up": true
-    },
-    {
-      "id": 3492,
-      "run": 2,
-      "t": 29855,
-      "type": "camera",
-      "frm": "Pirate Cove",
-      "to": "West Hall B"
-    },
-    {
-      "id": 3493,
-      "run": 2,
-      "t": 29870,
-      "type": "camera",
-      "frm": "West Hall B",
-      "to": "West Hall A"
-    },
-    {
-      "id": 3494,
-      "run": 2,
-      "t": 29871,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
-    {
-      "id": 3495,
-      "run": 2,
-      "t": 29871,
-      "type": "light",
-      "side": "right",
-      "on": false
-    },
-    {
-      "id": 3496,
-      "run": 2,
-      "t": 29871,
-      "type": "light",
-      "side": "left",
-      "on": true
-    },
-    {
-      "id": 3497,
-      "run": 2,
-      "t": 29871,
-      "type": "light",
-      "side": "left",
-      "on": false
-    },
-    {
-      "id": 3498,
-      "run": 2,
-      "t": 29915,
-      "type": "light",
-      "side": "right",
-      "on": true
-    },
     {
       "id": 3499,
       "run": 2,
@@ -6358,6 +1173,5234 @@
       "type": "light",
       "side": "left",
       "on": false
+    },
+    {
+      "id": 3625,
+      "run": 2,
+      "t": 141,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3626,
+      "run": 2,
+      "t": 803,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3627,
+      "run": 2,
+      "t": 972,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3628,
+      "run": 2,
+      "t": 1191,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3629,
+      "run": 2,
+      "t": 2261,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3630,
+      "run": 2,
+      "t": 2455,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 3631,
+      "run": 2,
+      "t": 2557,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 3632,
+      "run": 2,
+      "t": 2614,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3633,
+      "run": 2,
+      "t": 3154,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3634,
+      "run": 2,
+      "t": 3254,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3635,
+      "run": 2,
+      "t": 3770,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3636,
+      "run": 2,
+      "t": 3827,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3637,
+      "run": 2,
+      "t": 4098,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3638,
+      "run": 2,
+      "t": 4255,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3639,
+      "run": 2,
+      "t": 4578,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3640,
+      "run": 2,
+      "t": 4760,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3641,
+      "run": 2,
+      "t": 4827,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3642,
+      "run": 2,
+      "t": 5048,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3643,
+      "run": 2,
+      "t": 5975,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3644,
+      "run": 2,
+      "t": 6034,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3645,
+      "run": 2,
+      "t": 6289,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3646,
+      "run": 2,
+      "t": 6348,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3647,
+      "run": 2,
+      "t": 7348,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3648,
+      "run": 2,
+      "t": 7627,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "Dining Area"
+    },
+    {
+      "id": 3649,
+      "run": 2,
+      "t": 7756,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Backstage"
+    },
+    {
+      "id": 3650,
+      "run": 2,
+      "t": 7924,
+      "type": "camera",
+      "frm": "Backstage",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3651,
+      "run": 2,
+      "t": 8073,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "Supply Closet"
+    },
+    {
+      "id": 3652,
+      "run": 2,
+      "t": 8201,
+      "type": "camera",
+      "frm": "Supply Closet",
+      "to": "West Hall A"
+    },
+    {
+      "id": 3653,
+      "run": 2,
+      "t": 8343,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "West Hall B"
+    },
+    {
+      "id": 3654,
+      "run": 2,
+      "t": 8553,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "East Hall B"
+    },
+    {
+      "id": 3655,
+      "run": 2,
+      "t": 8894,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "East Hall A"
+    },
+    {
+      "id": 3656,
+      "run": 2,
+      "t": 9011,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "Kitchen"
+    },
+    {
+      "id": 3657,
+      "run": 2,
+      "t": 9154,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3658,
+      "run": 2,
+      "t": 9254,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3659,
+      "run": 2,
+      "t": 9298,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3660,
+      "run": 2,
+      "t": 9333,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3661,
+      "run": 2,
+      "t": 9393,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "Dining Area"
+    },
+    {
+      "id": 3662,
+      "run": 2,
+      "t": 9491,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3663,
+      "run": 2,
+      "t": 9561,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3664,
+      "run": 2,
+      "t": 9571,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3665,
+      "run": 2,
+      "t": 9646,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3666,
+      "run": 2,
+      "t": 9660,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3667,
+      "run": 2,
+      "t": 9684,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3668,
+      "run": 2,
+      "t": 9751,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Show Stage"
+    },
+    {
+      "id": 3669,
+      "run": 2,
+      "t": 9851,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3670,
+      "run": 2,
+      "t": 9912,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3671,
+      "run": 2,
+      "t": 10008,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3672,
+      "run": 2,
+      "t": 10020,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3673,
+      "run": 2,
+      "t": 10043,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3674,
+      "run": 2,
+      "t": 10070,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "Show Stage"
+    },
+    {
+      "id": 3675,
+      "run": 2,
+      "t": 10219,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "Dining Area"
+    },
+    {
+      "id": 3676,
+      "run": 2,
+      "t": 10302,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3677,
+      "run": 2,
+      "t": 10375,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3678,
+      "run": 2,
+      "t": 10423,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3679,
+      "run": 2,
+      "t": 10440,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3680,
+      "run": 2,
+      "t": 10563,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3681,
+      "run": 2,
+      "t": 10586,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3682,
+      "run": 2,
+      "t": 10603,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3683,
+      "run": 2,
+      "t": 10680,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "East Hall A"
+    },
+    {
+      "id": 3684,
+      "run": 2,
+      "t": 10787,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "West Hall A"
+    },
+    {
+      "id": 3685,
+      "run": 2,
+      "t": 10940,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "West Hall B"
+    },
+    {
+      "id": 3686,
+      "run": 2,
+      "t": 11065,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "Show Stage"
+    },
+    {
+      "id": 3687,
+      "run": 2,
+      "t": 11165,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "Dining Area"
+    },
+    {
+      "id": 3688,
+      "run": 2,
+      "t": 11236,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3689,
+      "run": 2,
+      "t": 11339,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3690,
+      "run": 2,
+      "t": 11358,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3691,
+      "run": 2,
+      "t": 11385,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3692,
+      "run": 2,
+      "t": 11416,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3693,
+      "run": 2,
+      "t": 12358,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3694,
+      "run": 2,
+      "t": 12406,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3695,
+      "run": 2,
+      "t": 12436,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3696,
+      "run": 2,
+      "t": 12503,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3697,
+      "run": 2,
+      "t": 12576,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3698,
+      "run": 2,
+      "t": 12610,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3699,
+      "run": 2,
+      "t": 12623,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3700,
+      "run": 2,
+      "t": 12694,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3701,
+      "run": 2,
+      "t": 12720,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3702,
+      "run": 2,
+      "t": 12766,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3703,
+      "run": 2,
+      "t": 12791,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3704,
+      "run": 2,
+      "t": 12891,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3705,
+      "run": 2,
+      "t": 12909,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3706,
+      "run": 2,
+      "t": 12944,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3707,
+      "run": 2,
+      "t": 13428,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3708,
+      "run": 2,
+      "t": 13446,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3709,
+      "run": 2,
+      "t": 13516,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3710,
+      "run": 2,
+      "t": 13700,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3711,
+      "run": 2,
+      "t": 13987,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3712,
+      "run": 2,
+      "t": 14042,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3713,
+      "run": 2,
+      "t": 14057,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3714,
+      "run": 2,
+      "t": 14125,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3715,
+      "run": 2,
+      "t": 14142,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3716,
+      "run": 2,
+      "t": 14169,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3717,
+      "run": 2,
+      "t": 14207,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "West Hall B"
+    },
+    {
+      "id": 3718,
+      "run": 2,
+      "t": 14276,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "West Hall A"
+    },
+    {
+      "id": 3719,
+      "run": 2,
+      "t": 14361,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3720,
+      "run": 2,
+      "t": 14427,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3721,
+      "run": 2,
+      "t": 14444,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3722,
+      "run": 2,
+      "t": 14523,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3723,
+      "run": 2,
+      "t": 14570,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3724,
+      "run": 2,
+      "t": 14632,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3725,
+      "run": 2,
+      "t": 14732,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3726,
+      "run": 2,
+      "t": 14757,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3727,
+      "run": 2,
+      "t": 14807,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3728,
+      "run": 2,
+      "t": 14817,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3729,
+      "run": 2,
+      "t": 14895,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3730,
+      "run": 2,
+      "t": 14900,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3731,
+      "run": 2,
+      "t": 14965,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3732,
+      "run": 2,
+      "t": 14986,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3733,
+      "run": 2,
+      "t": 15011,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3734,
+      "run": 2,
+      "t": 15039,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3735,
+      "run": 2,
+      "t": 15363,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 3736,
+      "run": 2,
+      "t": 15394,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3737,
+      "run": 2,
+      "t": 15406,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3738,
+      "run": 2,
+      "t": 15460,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3739,
+      "run": 2,
+      "t": 15468,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3740,
+      "run": 2,
+      "t": 15548,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3741,
+      "run": 2,
+      "t": 15571,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3742,
+      "run": 2,
+      "t": 15592,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3743,
+      "run": 2,
+      "t": 15910,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "East Hall B"
+    },
+    {
+      "id": 3744,
+      "run": 2,
+      "t": 15971,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "East Hall A"
+    },
+    {
+      "id": 3745,
+      "run": 2,
+      "t": 16054,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3746,
+      "run": 2,
+      "t": 16197,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3747,
+      "run": 2,
+      "t": 16354,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3748,
+      "run": 2,
+      "t": 16367,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3749,
+      "run": 2,
+      "t": 16398,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3750,
+      "run": 2,
+      "t": 16448,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3751,
+      "run": 2,
+      "t": 16504,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3752,
+      "run": 2,
+      "t": 16583,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3753,
+      "run": 2,
+      "t": 16628,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3754,
+      "run": 2,
+      "t": 16695,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3755,
+      "run": 2,
+      "t": 16762,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3756,
+      "run": 2,
+      "t": 16797,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3757,
+      "run": 2,
+      "t": 16834,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3758,
+      "run": 2,
+      "t": 16870,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3759,
+      "run": 2,
+      "t": 16908,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3760,
+      "run": 2,
+      "t": 16934,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3761,
+      "run": 2,
+      "t": 16954,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3762,
+      "run": 2,
+      "t": 16994,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3763,
+      "run": 2,
+      "t": 17194,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3764,
+      "run": 2,
+      "t": 17222,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3765,
+      "run": 2,
+      "t": 17263,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3766,
+      "run": 2,
+      "t": 17281,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3767,
+      "run": 2,
+      "t": 17362,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3768,
+      "run": 2,
+      "t": 17574,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3769,
+      "run": 2,
+      "t": 17643,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "West Hall B"
+    },
+    {
+      "id": 3770,
+      "run": 2,
+      "t": 17724,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "West Hall A"
+    },
+    {
+      "id": 3771,
+      "run": 2,
+      "t": 17823,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3772,
+      "run": 2,
+      "t": 17840,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3773,
+      "run": 2,
+      "t": 17880,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3774,
+      "run": 2,
+      "t": 17902,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3775,
+      "run": 2,
+      "t": 17944,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3776,
+      "run": 2,
+      "t": 17967,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3777,
+      "run": 2,
+      "t": 17997,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3778,
+      "run": 2,
+      "t": 18107,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3779,
+      "run": 2,
+      "t": 18181,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3780,
+      "run": 2,
+      "t": 18266,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 3781,
+      "run": 2,
+      "t": 18292,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3782,
+      "run": 2,
+      "t": 18337,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3783,
+      "run": 2,
+      "t": 18362,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "East Hall B"
+    },
+    {
+      "id": 3784,
+      "run": 2,
+      "t": 18508,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3785,
+      "run": 2,
+      "t": 18597,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3786,
+      "run": 2,
+      "t": 18615,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3787,
+      "run": 2,
+      "t": 18729,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3788,
+      "run": 2,
+      "t": 18742,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3789,
+      "run": 2,
+      "t": 18762,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 3790,
+      "run": 2,
+      "t": 18784,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3791,
+      "run": 2,
+      "t": 18805,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3792,
+      "run": 2,
+      "t": 18826,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3793,
+      "run": 2,
+      "t": 18876,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3794,
+      "run": 2,
+      "t": 18900,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3795,
+      "run": 2,
+      "t": 18990,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3796,
+      "run": 2,
+      "t": 19060,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3797,
+      "run": 2,
+      "t": 19073,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3798,
+      "run": 2,
+      "t": 19097,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3799,
+      "run": 2,
+      "t": 19147,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3800,
+      "run": 2,
+      "t": 19166,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3801,
+      "run": 2,
+      "t": 19207,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "West Hall B"
+    },
+    {
+      "id": 3802,
+      "run": 2,
+      "t": 19287,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3803,
+      "run": 2,
+      "t": 19326,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3804,
+      "run": 2,
+      "t": 19338,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3805,
+      "run": 2,
+      "t": 19358,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3806,
+      "run": 2,
+      "t": 19403,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3807,
+      "run": 2,
+      "t": 19461,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3808,
+      "run": 2,
+      "t": 19488,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3809,
+      "run": 2,
+      "t": 19549,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3810,
+      "run": 2,
+      "t": 19591,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3811,
+      "run": 2,
+      "t": 19608,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3812,
+      "run": 2,
+      "t": 19685,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 3813,
+      "run": 2,
+      "t": 19758,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3814,
+      "run": 2,
+      "t": 19768,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3815,
+      "run": 2,
+      "t": 19875,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3816,
+      "run": 2,
+      "t": 19884,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3817,
+      "run": 2,
+      "t": 20231,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3818,
+      "run": 2,
+      "t": 20250,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3819,
+      "run": 2,
+      "t": 20288,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3820,
+      "run": 2,
+      "t": 20308,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3821,
+      "run": 2,
+      "t": 21086,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3822,
+      "run": 2,
+      "t": 21100,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3823,
+      "run": 2,
+      "t": 21113,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3824,
+      "run": 2,
+      "t": 21141,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3825,
+      "run": 2,
+      "t": 21153,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3826,
+      "run": 2,
+      "t": 21175,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3827,
+      "run": 2,
+      "t": 21210,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3828,
+      "run": 2,
+      "t": 21276,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3829,
+      "run": 2,
+      "t": 21287,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "West Hall B"
+    },
+    {
+      "id": 3830,
+      "run": 2,
+      "t": 21343,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "West Hall A"
+    },
+    {
+      "id": 3831,
+      "run": 2,
+      "t": 21400,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3832,
+      "run": 2,
+      "t": 21451,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3833,
+      "run": 2,
+      "t": 21464,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3834,
+      "run": 2,
+      "t": 21506,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3835,
+      "run": 2,
+      "t": 21519,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3836,
+      "run": 2,
+      "t": 21539,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3837,
+      "run": 2,
+      "t": 21559,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3838,
+      "run": 2,
+      "t": 21600,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3839,
+      "run": 2,
+      "t": 21694,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3840,
+      "run": 2,
+      "t": 21775,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3841,
+      "run": 2,
+      "t": 21788,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3842,
+      "run": 2,
+      "t": 21859,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3843,
+      "run": 2,
+      "t": 21891,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "Dining Area"
+    },
+    {
+      "id": 3844,
+      "run": 2,
+      "t": 21972,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3845,
+      "run": 2,
+      "t": 21979,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3846,
+      "run": 2,
+      "t": 21986,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3847,
+      "run": 2,
+      "t": 21996,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3848,
+      "run": 2,
+      "t": 22031,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "East Hall B"
+    },
+    {
+      "id": 3849,
+      "run": 2,
+      "t": 22087,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "East Hall A"
+    },
+    {
+      "id": 3850,
+      "run": 2,
+      "t": 22197,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "Kitchen"
+    },
+    {
+      "id": 3851,
+      "run": 2,
+      "t": 22243,
+      "type": "camera",
+      "frm": "Kitchen",
+      "to": "Restrooms"
+    },
+    {
+      "id": 3852,
+      "run": 2,
+      "t": 22282,
+      "type": "camera",
+      "frm": "Restrooms",
+      "to": "Kitchen"
+    },
+    {
+      "id": 3853,
+      "run": 2,
+      "t": 22385,
+      "type": "camera",
+      "frm": "Kitchen",
+      "to": "Restrooms"
+    },
+    {
+      "id": 3854,
+      "run": 2,
+      "t": 22474,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3855,
+      "run": 2,
+      "t": 22481,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3856,
+      "run": 2,
+      "t": 22519,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3857,
+      "run": 2,
+      "t": 22570,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3858,
+      "run": 2,
+      "t": 22590,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3859,
+      "run": 2,
+      "t": 22612,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3860,
+      "run": 2,
+      "t": 22636,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3861,
+      "run": 2,
+      "t": 22645,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3862,
+      "run": 2,
+      "t": 22690,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3863,
+      "run": 2,
+      "t": 22739,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3864,
+      "run": 2,
+      "t": 22759,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3865,
+      "run": 2,
+      "t": 22781,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3866,
+      "run": 2,
+      "t": 22807,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3867,
+      "run": 2,
+      "t": 22832,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3868,
+      "run": 2,
+      "t": 22859,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3869,
+      "run": 2,
+      "t": 22866,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3870,
+      "run": 2,
+      "t": 22872,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3871,
+      "run": 2,
+      "t": 22877,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3872,
+      "run": 2,
+      "t": 22884,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3873,
+      "run": 2,
+      "t": 22951,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3874,
+      "run": 2,
+      "t": 22969,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3875,
+      "run": 2,
+      "t": 22975,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3876,
+      "run": 2,
+      "t": 22980,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3877,
+      "run": 2,
+      "t": 23006,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3878,
+      "run": 2,
+      "t": 23097,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3879,
+      "run": 2,
+      "t": 23127,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3880,
+      "run": 2,
+      "t": 23144,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3881,
+      "run": 2,
+      "t": 23170,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3882,
+      "run": 2,
+      "t": 23179,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3883,
+      "run": 2,
+      "t": 23216,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3884,
+      "run": 2,
+      "t": 23264,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3885,
+      "run": 2,
+      "t": 23292,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3886,
+      "run": 2,
+      "t": 23325,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3887,
+      "run": 2,
+      "t": 23412,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3888,
+      "run": 2,
+      "t": 23430,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3889,
+      "run": 2,
+      "t": 23454,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3890,
+      "run": 2,
+      "t": 23487,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3891,
+      "run": 2,
+      "t": 23592,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3892,
+      "run": 2,
+      "t": 23700,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3893,
+      "run": 2,
+      "t": 23775,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3894,
+      "run": 2,
+      "t": 23795,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3895,
+      "run": 2,
+      "t": 23962,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3896,
+      "run": 2,
+      "t": 24148,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3897,
+      "run": 2,
+      "t": 24169,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 3898,
+      "run": 2,
+      "t": 24190,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3899,
+      "run": 2,
+      "t": 24408,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3900,
+      "run": 2,
+      "t": 24450,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3901,
+      "run": 2,
+      "t": 24474,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3902,
+      "run": 2,
+      "t": 24501,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3903,
+      "run": 2,
+      "t": 24587,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3904,
+      "run": 2,
+      "t": 24606,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3905,
+      "run": 2,
+      "t": 24627,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3906,
+      "run": 2,
+      "t": 24660,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3907,
+      "run": 2,
+      "t": 24673,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3908,
+      "run": 2,
+      "t": 24695,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3909,
+      "run": 2,
+      "t": 24739,
+      "type": "camera",
+      "frm": "Restrooms",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3910,
+      "run": 2,
+      "t": 24802,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3911,
+      "run": 2,
+      "t": 24870,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3912,
+      "run": 2,
+      "t": 24887,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3913,
+      "run": 2,
+      "t": 24902,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3914,
+      "run": 2,
+      "t": 24915,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3915,
+      "run": 2,
+      "t": 24941,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3916,
+      "run": 2,
+      "t": 24958,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3917,
+      "run": 2,
+      "t": 25050,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3918,
+      "run": 2,
+      "t": 25064,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3919,
+      "run": 2,
+      "t": 25093,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3920,
+      "run": 2,
+      "t": 25122,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3921,
+      "run": 2,
+      "t": 25159,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3922,
+      "run": 2,
+      "t": 25180,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3923,
+      "run": 2,
+      "t": 25206,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3924,
+      "run": 2,
+      "t": 25239,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3925,
+      "run": 2,
+      "t": 25267,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3926,
+      "run": 2,
+      "t": 25297,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3927,
+      "run": 2,
+      "t": 25326,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3928,
+      "run": 2,
+      "t": 25354,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3929,
+      "run": 2,
+      "t": 25466,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3930,
+      "run": 2,
+      "t": 25484,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3931,
+      "run": 2,
+      "t": 25507,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3932,
+      "run": 2,
+      "t": 25537,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3933,
+      "run": 2,
+      "t": 25553,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3934,
+      "run": 2,
+      "t": 25588,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3935,
+      "run": 2,
+      "t": 25668,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3936,
+      "run": 2,
+      "t": 25680,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3937,
+      "run": 2,
+      "t": 25716,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3938,
+      "run": 2,
+      "t": 25857,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3939,
+      "run": 2,
+      "t": 25919,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3940,
+      "run": 2,
+      "t": 25933,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3941,
+      "run": 2,
+      "t": 26020,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3942,
+      "run": 2,
+      "t": 26038,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3943,
+      "run": 2,
+      "t": 26063,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3944,
+      "run": 2,
+      "t": 26124,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3945,
+      "run": 2,
+      "t": 26229,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3946,
+      "run": 2,
+      "t": 26243,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3947,
+      "run": 2,
+      "t": 26259,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3948,
+      "run": 2,
+      "t": 26274,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3949,
+      "run": 2,
+      "t": 26539,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 3950,
+      "run": 2,
+      "t": 26597,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3951,
+      "run": 2,
+      "t": 26616,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3952,
+      "run": 2,
+      "t": 26705,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3953,
+      "run": 2,
+      "t": 26735,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3954,
+      "run": 2,
+      "t": 26778,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3955,
+      "run": 2,
+      "t": 26824,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "East Hall B"
+    },
+    {
+      "id": 3956,
+      "run": 2,
+      "t": 26894,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "East Hall A"
+    },
+    {
+      "id": 3957,
+      "run": 2,
+      "t": 26952,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3958,
+      "run": 2,
+      "t": 26985,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 3959,
+      "run": 2,
+      "t": 27004,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3960,
+      "run": 2,
+      "t": 27033,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3961,
+      "run": 2,
+      "t": 27229,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3962,
+      "run": 2,
+      "t": 27287,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3963,
+      "run": 2,
+      "t": 27344,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3964,
+      "run": 2,
+      "t": 27371,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3965,
+      "run": 2,
+      "t": 27416,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3966,
+      "run": 2,
+      "t": 27451,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3967,
+      "run": 2,
+      "t": 27587,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3968,
+      "run": 2,
+      "t": 27630,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3969,
+      "run": 2,
+      "t": 27655,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3970,
+      "run": 2,
+      "t": 27684,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3971,
+      "run": 2,
+      "t": 27709,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3972,
+      "run": 2,
+      "t": 27754,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "East Hall B"
+    },
+    {
+      "id": 3973,
+      "run": 2,
+      "t": 27811,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3974,
+      "run": 2,
+      "t": 27859,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 3975,
+      "run": 2,
+      "t": 27930,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3976,
+      "run": 2,
+      "t": 27945,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3977,
+      "run": 2,
+      "t": 28030,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3978,
+      "run": 2,
+      "t": 28045,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3979,
+      "run": 2,
+      "t": 28069,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 3980,
+      "run": 2,
+      "t": 28086,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3981,
+      "run": 2,
+      "t": 28109,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3982,
+      "run": 2,
+      "t": 28130,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3983,
+      "run": 2,
+      "t": 28198,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "Dining Area"
+    },
+    {
+      "id": 3984,
+      "run": 2,
+      "t": 28309,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 3985,
+      "run": 2,
+      "t": 28382,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3986,
+      "run": 2,
+      "t": 28442,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3987,
+      "run": 2,
+      "t": 28455,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3988,
+      "run": 2,
+      "t": 28565,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3989,
+      "run": 2,
+      "t": 28578,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3990,
+      "run": 2,
+      "t": 28618,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 3991,
+      "run": 2,
+      "t": 28637,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 3992,
+      "run": 2,
+      "t": 28720,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3993,
+      "run": 2,
+      "t": 28735,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3994,
+      "run": 2,
+      "t": 28795,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 3995,
+      "run": 2,
+      "t": 28813,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 3996,
+      "run": 2,
+      "t": 28838,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3997,
+      "run": 2,
+      "t": 28880,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 3998,
+      "run": 2,
+      "t": 28887,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 3999,
+      "run": 2,
+      "t": 28915,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4000,
+      "run": 2,
+      "t": 28941,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4001,
+      "run": 2,
+      "t": 28961,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4002,
+      "run": 2,
+      "t": 29015,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4003,
+      "run": 2,
+      "t": 29033,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4004,
+      "run": 2,
+      "t": 29056,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4005,
+      "run": 2,
+      "t": 29131,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4006,
+      "run": 2,
+      "t": 29157,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4007,
+      "run": 2,
+      "t": 29188,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4008,
+      "run": 2,
+      "t": 29204,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4009,
+      "run": 2,
+      "t": 29421,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4010,
+      "run": 2,
+      "t": 29482,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4011,
+      "run": 2,
+      "t": 29508,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4012,
+      "run": 2,
+      "t": 29519,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4013,
+      "run": 2,
+      "t": 29528,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4014,
+      "run": 2,
+      "t": 29548,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4015,
+      "run": 2,
+      "t": 29737,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4016,
+      "run": 2,
+      "t": 29779,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4017,
+      "run": 2,
+      "t": 29922,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4018,
+      "run": 2,
+      "t": 29971,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4019,
+      "run": 2,
+      "t": 29994,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4020,
+      "run": 2,
+      "t": 30172,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4021,
+      "run": 2,
+      "t": 30194,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4022,
+      "run": 2,
+      "t": 30300,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4023,
+      "run": 2,
+      "t": 30312,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4024,
+      "run": 2,
+      "t": 30363,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4025,
+      "run": 2,
+      "t": 30396,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4026,
+      "run": 2,
+      "t": 30421,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4027,
+      "run": 2,
+      "t": 30451,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4028,
+      "run": 2,
+      "t": 30662,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4029,
+      "run": 2,
+      "t": 30735,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4030,
+      "run": 2,
+      "t": 30752,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4031,
+      "run": 2,
+      "t": 30776,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4032,
+      "run": 2,
+      "t": 30806,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4033,
+      "run": 2,
+      "t": 30837,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4034,
+      "run": 2,
+      "t": 30866,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4035,
+      "run": 2,
+      "t": 30882,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4036,
+      "run": 2,
+      "t": 30907,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4037,
+      "run": 2,
+      "t": 30933,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4038,
+      "run": 2,
+      "t": 30962,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4039,
+      "run": 2,
+      "t": 31019,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4040,
+      "run": 2,
+      "t": 31033,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4041,
+      "run": 2,
+      "t": 31052,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 4042,
+      "run": 2,
+      "t": 31076,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4043,
+      "run": 2,
+      "t": 31116,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "East Hall B"
+    },
+    {
+      "id": 4044,
+      "run": 2,
+      "t": 31199,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "East Hall A"
+    },
+    {
+      "id": 4045,
+      "run": 2,
+      "t": 31341,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "Kitchen"
+    },
+    {
+      "id": 4046,
+      "run": 2,
+      "t": 31419,
+      "type": "camera",
+      "frm": "Kitchen",
+      "to": "Restrooms"
+    },
+    {
+      "id": 4047,
+      "run": 2,
+      "t": 31511,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4048,
+      "run": 2,
+      "t": 31563,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4049,
+      "run": 2,
+      "t": 31600,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4050,
+      "run": 2,
+      "t": 31611,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4051,
+      "run": 2,
+      "t": 31697,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4052,
+      "run": 2,
+      "t": 31710,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4053,
+      "run": 2,
+      "t": 31727,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 4054,
+      "run": 2,
+      "t": 31752,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4055,
+      "run": 2,
+      "t": 31770,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4056,
+      "run": 2,
+      "t": 31796,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4057,
+      "run": 2,
+      "t": 31811,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4058,
+      "run": 2,
+      "t": 31834,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4059,
+      "run": 2,
+      "t": 31854,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4060,
+      "run": 2,
+      "t": 31966,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4061,
+      "run": 2,
+      "t": 31986,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4062,
+      "run": 2,
+      "t": 32006,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4063,
+      "run": 2,
+      "t": 32037,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4064,
+      "run": 2,
+      "t": 32141,
+      "type": "camera",
+      "frm": "Restrooms",
+      "to": "East Hall A"
+    },
+    {
+      "id": 4065,
+      "run": 2,
+      "t": 32258,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 4066,
+      "run": 2,
+      "t": 32355,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4067,
+      "run": 2,
+      "t": 32448,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4068,
+      "run": 2,
+      "t": 32464,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4069,
+      "run": 2,
+      "t": 32487,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4070,
+      "run": 2,
+      "t": 32518,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4071,
+      "run": 2,
+      "t": 32735,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4072,
+      "run": 2,
+      "t": 32750,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4073,
+      "run": 2,
+      "t": 32843,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4074,
+      "run": 2,
+      "t": 32859,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4075,
+      "run": 2,
+      "t": 32887,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4076,
+      "run": 2,
+      "t": 32917,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4077,
+      "run": 2,
+      "t": 32987,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4078,
+      "run": 2,
+      "t": 33005,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4079,
+      "run": 2,
+      "t": 33023,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4080,
+      "run": 2,
+      "t": 33044,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4081,
+      "run": 2,
+      "t": 33145,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4082,
+      "run": 2,
+      "t": 33172,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4083,
+      "run": 2,
+      "t": 33182,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4084,
+      "run": 2,
+      "t": 33245,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4085,
+      "run": 2,
+      "t": 33258,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4086,
+      "run": 2,
+      "t": 33336,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4087,
+      "run": 2,
+      "t": 33349,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4088,
+      "run": 2,
+      "t": 33609,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4089,
+      "run": 2,
+      "t": 33625,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4090,
+      "run": 2,
+      "t": 33651,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4091,
+      "run": 2,
+      "t": 33966,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4092,
+      "run": 2,
+      "t": 33979,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4093,
+      "run": 2,
+      "t": 34005,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4094,
+      "run": 2,
+      "t": 34035,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4095,
+      "run": 2,
+      "t": 34051,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4096,
+      "run": 2,
+      "t": 34081,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4097,
+      "run": 2,
+      "t": 34094,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4098,
+      "run": 2,
+      "t": 34112,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4099,
+      "run": 2,
+      "t": 34273,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4100,
+      "run": 2,
+      "t": 34323,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4101,
+      "run": 2,
+      "t": 34401,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4102,
+      "run": 2,
+      "t": 34514,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "West Hall A"
+    },
+    {
+      "id": 4103,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4104,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4105,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4106,
+      "run": 2,
+      "t": 34515,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4107,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4108,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4109,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4110,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4111,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4112,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4113,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4114,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4115,
+      "run": 2,
+      "t": 34515,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4116,
+      "run": 2,
+      "t": 34599,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4117,
+      "run": 2,
+      "t": 34643,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4118,
+      "run": 2,
+      "t": 34667,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4119,
+      "run": 2,
+      "t": 34725,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4120,
+      "run": 2,
+      "t": 34824,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4121,
+      "run": 2,
+      "t": 34867,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4122,
+      "run": 2,
+      "t": 34913,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4123,
+      "run": 2,
+      "t": 34932,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4124,
+      "run": 2,
+      "t": 34948,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4125,
+      "run": 2,
+      "t": 34968,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4126,
+      "run": 2,
+      "t": 35003,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 4127,
+      "run": 2,
+      "t": 35074,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4128,
+      "run": 2,
+      "t": 35139,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4129,
+      "run": 2,
+      "t": 35152,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4130,
+      "run": 2,
+      "t": 35170,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4131,
+      "run": 2,
+      "t": 35254,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4132,
+      "run": 2,
+      "t": 35281,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 4133,
+      "run": 2,
+      "t": 35309,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4134,
+      "run": 2,
+      "t": 35349,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "East Hall B"
+    },
+    {
+      "id": 4135,
+      "run": 2,
+      "t": 35447,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4136,
+      "run": 2,
+      "t": 35544,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4137,
+      "run": 2,
+      "t": 35564,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4138,
+      "run": 2,
+      "t": 35582,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4139,
+      "run": 2,
+      "t": 35720,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4140,
+      "run": 2,
+      "t": 35748,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4141,
+      "run": 2,
+      "t": 35768,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 4142,
+      "run": 2,
+      "t": 35788,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4143,
+      "run": 2,
+      "t": 35822,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "West Hall B"
+    },
+    {
+      "id": 4144,
+      "run": 2,
+      "t": 35889,
+      "type": "camera",
+      "frm": "West Hall B",
+      "to": "West Hall A"
+    },
+    {
+      "id": 4145,
+      "run": 2,
+      "t": 35890,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4146,
+      "run": 2,
+      "t": 35890,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4147,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4148,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4149,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4150,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4151,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4152,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4153,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4154,
+      "run": 2,
+      "t": 35890,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4155,
+      "run": 2,
+      "t": 35890,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4156,
+      "run": 2,
+      "t": 35967,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4157,
+      "run": 2,
+      "t": 36054,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4158,
+      "run": 2,
+      "t": 36085,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4159,
+      "run": 2,
+      "t": 36265,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4160,
+      "run": 2,
+      "t": 36297,
+      "type": "door",
+      "side": "right",
+      "open": false
+    },
+    {
+      "id": 4161,
+      "run": 2,
+      "t": 36312,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4162,
+      "run": 2,
+      "t": 36335,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4163,
+      "run": 2,
+      "t": 36368,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 4164,
+      "run": 2,
+      "t": 36383,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4165,
+      "run": 2,
+      "t": 36474,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4166,
+      "run": 2,
+      "t": 36511,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4167,
+      "run": 2,
+      "t": 36524,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4168,
+      "run": 2,
+      "t": 36544,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4169,
+      "run": 2,
+      "t": 36564,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4170,
+      "run": 2,
+      "t": 36580,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4171,
+      "run": 2,
+      "t": 36614,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 4172,
+      "run": 2,
+      "t": 36728,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "East Hall B"
+    },
+    {
+      "id": 4173,
+      "run": 2,
+      "t": 36821,
+      "type": "camera",
+      "frm": "East Hall B",
+      "to": "East Hall A"
+    },
+    {
+      "id": 4174,
+      "run": 2,
+      "t": 36912,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4175,
+      "run": 2,
+      "t": 36967,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4176,
+      "run": 2,
+      "t": 36982,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4177,
+      "run": 2,
+      "t": 37074,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4178,
+      "run": 2,
+      "t": 37087,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4179,
+      "run": 2,
+      "t": 37122,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4180,
+      "run": 2,
+      "t": 37145,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4181,
+      "run": 2,
+      "t": 37276,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4182,
+      "run": 2,
+      "t": 37346,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4183,
+      "run": 2,
+      "t": 37375,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4184,
+      "run": 2,
+      "t": 37399,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4185,
+      "run": 2,
+      "t": 37422,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4186,
+      "run": 2,
+      "t": 37464,
+      "type": "camera",
+      "frm": "East Hall A",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 4187,
+      "run": 2,
+      "t": 37530,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "Dining Area"
+    },
+    {
+      "id": 4188,
+      "run": 2,
+      "t": 37615,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4189,
+      "run": 2,
+      "t": 37680,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4190,
+      "run": 2,
+      "t": 37740,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4191,
+      "run": 2,
+      "t": 37755,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4192,
+      "run": 2,
+      "t": 37823,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4193,
+      "run": 2,
+      "t": 37841,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4194,
+      "run": 2,
+      "t": 37861,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4195,
+      "run": 2,
+      "t": 37876,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4196,
+      "run": 2,
+      "t": 37899,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4197,
+      "run": 2,
+      "t": 37919,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4198,
+      "run": 2,
+      "t": 38019,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Show Stage"
+    },
+    {
+      "id": 4199,
+      "run": 2,
+      "t": 38168,
+      "type": "camera",
+      "frm": "Show Stage",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 4200,
+      "run": 2,
+      "t": 38235,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4201,
+      "run": 2,
+      "t": 38281,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4202,
+      "run": 2,
+      "t": 38304,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4203,
+      "run": 2,
+      "t": 38389,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4204,
+      "run": 2,
+      "t": 38408,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4205,
+      "run": 2,
+      "t": 38431,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4206,
+      "run": 2,
+      "t": 38453,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4207,
+      "run": 2,
+      "t": 38554,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4208,
+      "run": 2,
+      "t": 38584,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 4209,
+      "run": 2,
+      "t": 38603,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4210,
+      "run": 2,
+      "t": 38700,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4211,
+      "run": 2,
+      "t": 38746,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4212,
+      "run": 2,
+      "t": 38764,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4213,
+      "run": 2,
+      "t": 39182,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4214,
+      "run": 2,
+      "t": 39204,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4215,
+      "run": 2,
+      "t": 39287,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4216,
+      "run": 2,
+      "t": 39307,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4217,
+      "run": 2,
+      "t": 39355,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4218,
+      "run": 2,
+      "t": 39375,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4219,
+      "run": 2,
+      "t": 39418,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "West Hall A"
+    },
+    {
+      "id": 4220,
+      "run": 2,
+      "t": 39490,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4221,
+      "run": 2,
+      "t": 39526,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4222,
+      "run": 2,
+      "t": 39539,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4223,
+      "run": 2,
+      "t": 39563,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4224,
+      "run": 2,
+      "t": 39601,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4225,
+      "run": 2,
+      "t": 39634,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4226,
+      "run": 2,
+      "t": 39652,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4227,
+      "run": 2,
+      "t": 39669,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4228,
+      "run": 2,
+      "t": 39748,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4229,
+      "run": 2,
+      "t": 39772,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4230,
+      "run": 2,
+      "t": 39793,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4231,
+      "run": 2,
+      "t": 39813,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4232,
+      "run": 2,
+      "t": 39873,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4233,
+      "run": 2,
+      "t": 39894,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4234,
+      "run": 2,
+      "t": 39991,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4235,
+      "run": 2,
+      "t": 40004,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4236,
+      "run": 2,
+      "t": 40105,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4237,
+      "run": 2,
+      "t": 40125,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4238,
+      "run": 2,
+      "t": 40198,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4239,
+      "run": 2,
+      "t": 40242,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4240,
+      "run": 2,
+      "t": 40380,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4241,
+      "run": 2,
+      "t": 40393,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4242,
+      "run": 2,
+      "t": 40413,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4243,
+      "run": 2,
+      "t": 40434,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4244,
+      "run": 2,
+      "t": 40460,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4245,
+      "run": 2,
+      "t": 40576,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4246,
+      "run": 2,
+      "t": 40618,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4247,
+      "run": 2,
+      "t": 40638,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4248,
+      "run": 2,
+      "t": 40660,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4249,
+      "run": 2,
+      "t": 40731,
+      "type": "camera",
+      "frm": "West Hall A",
+      "to": "Dining Area"
+    },
+    {
+      "id": 4250,
+      "run": 2,
+      "t": 40821,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4251,
+      "run": 2,
+      "t": 40826,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4252,
+      "run": 2,
+      "t": 40904,
+      "type": "camera",
+      "frm": "Dining Area",
+      "to": "Pirate Cove"
+    },
+    {
+      "id": 4253,
+      "run": 2,
+      "t": 40969,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4254,
+      "run": 2,
+      "t": 41071,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4255,
+      "run": 2,
+      "t": 41140,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4256,
+      "run": 2,
+      "t": 41154,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4257,
+      "run": 2,
+      "t": 41230,
+      "type": "door",
+      "side": "right",
+      "open": true
+    },
+    {
+      "id": 4258,
+      "run": 2,
+      "t": 41255,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4259,
+      "run": 2,
+      "t": 41277,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4260,
+      "run": 2,
+      "t": 41651,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4261,
+      "run": 2,
+      "t": 41695,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4262,
+      "run": 2,
+      "t": 41698,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4263,
+      "run": 2,
+      "t": 41799,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4264,
+      "run": 2,
+      "t": 41814,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4265,
+      "run": 2,
+      "t": 41834,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4266,
+      "run": 2,
+      "t": 41854,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4267,
+      "run": 2,
+      "t": 41904,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4268,
+      "run": 2,
+      "t": 41924,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4269,
+      "run": 2,
+      "t": 41947,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4270,
+      "run": 2,
+      "t": 41963,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4271,
+      "run": 2,
+      "t": 41988,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4272,
+      "run": 2,
+      "t": 42008,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4273,
+      "run": 2,
+      "t": 42149,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4274,
+      "run": 2,
+      "t": 42200,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4275,
+      "run": 2,
+      "t": 42218,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4276,
+      "run": 2,
+      "t": 42238,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4277,
+      "run": 2,
+      "t": 42406,
+      "type": "light",
+      "side": "right",
+      "on": true
+    },
+    {
+      "id": 4278,
+      "run": 2,
+      "t": 42423,
+      "type": "light",
+      "side": "right",
+      "on": false
+    },
+    {
+      "id": 4279,
+      "run": 2,
+      "t": 42526,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4280,
+      "run": 2,
+      "t": 42540,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4281,
+      "run": 2,
+      "t": 42862,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4282,
+      "run": 2,
+      "t": 42897,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4283,
+      "run": 2,
+      "t": 42954,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4284,
+      "run": 2,
+      "t": 43088,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4285,
+      "run": 2,
+      "t": 43127,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4286,
+      "run": 2,
+      "t": 43363,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4287,
+      "run": 2,
+      "t": 43446,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4288,
+      "run": 2,
+      "t": 43628,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4289,
+      "run": 2,
+      "t": 43670,
+      "type": "door",
+      "side": "left",
+      "open": true
+    },
+    {
+      "id": 4290,
+      "run": 2,
+      "t": 43691,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4291,
+      "run": 2,
+      "t": 43721,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4292,
+      "run": 2,
+      "t": 43783,
+      "type": "monitor",
+      "target_up": false
+    },
+    {
+      "id": 4293,
+      "run": 2,
+      "t": 43817,
+      "type": "light",
+      "side": "left",
+      "on": true
+    },
+    {
+      "id": 4294,
+      "run": 2,
+      "t": 43839,
+      "type": "door",
+      "side": "left",
+      "open": false
+    },
+    {
+      "id": 4295,
+      "run": 2,
+      "t": 43877,
+      "type": "light",
+      "side": "left",
+      "on": false
+    },
+    {
+      "id": 4296,
+      "run": 2,
+      "t": 43892,
+      "type": "monitor",
+      "target_up": true
+    },
+    {
+      "id": 4297,
+      "run": 2,
+      "t": 43934,
+      "type": "camera",
+      "frm": "Pirate Cove",
+      "to": "West Hall A"
+    },
+    {
+      "id": 4298,
+      "run": 2,
+      "t": 43935,
+      "type": "monitor",
+      "target_up": false
     }
   ]
 }
